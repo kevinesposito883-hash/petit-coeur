@@ -201,9 +201,9 @@ const DAYS = [
  { t: "Nos projets", b: [{ type: 'q', intro: "On se projette, sans retenue.", items: [T("Une activité qu'on n'a jamais faite et qu'on apprendrait ensemble"),T("Un défi sportif ou une aventure à deux"),T("Vivre ensemble : quand, où, comment ?"),D("Dessine-moi la première chose qui te passe par la tête quand tu penses à notre futur"),T("Une tradition qu'on va créer"),T("La première chose qu'on fait à mon retour","La première chose qu'on fait à ton retour")] }] },
  { t: "Une lettre pour toi", b: [{ type: 'letter', key: 'd16letter' }] },
  { t: "Un moment marquant", b: [
-   { type: 'q', items: [P("Un moment marquant de tes vacances","Un moment marquant de mes trois semaines sans toi"),T("Raconte-moi")] },
-   { type: 'choices', title: "Notre futur : vrai ou faux ?", intro: "Chacun répond de son côté.",
-     items: ["On vivra ensemble avant fin 2027","On partira en voyage à deux l'été prochain","On passera le Nouvel An ensemble","On se mariera","On aura des enfants","On reviendra en Martinique tous les deux"].map(q => ({ q, opts: ["Vrai","Faux"] })) } ] },
+   { type: 'q', only: 'awen', items: [P("Un moment marquant de tes trois semaines en Martinique"),T("Raconte-moi")] },
+   { type: 'rank', title: "Nos traditions", intro: "Classe ces traditions de ta préférée à la moins préférée, avec les flèches. On actera les 5 premières !",
+     items: ["Prendre une photo ensemble au même endroit chaque année pour voir notre évolution","Créer une boîte à souvenirs et y glisser des tickets, des photos et des petits mots de nos aventures","Organiser un week-end surprise chacun notre tour, une fois par an","Écrire chacun une liste de 5 choses à vivre ensemble dans l'année et essayer de toutes les réaliser","Créer une playlist avec les musiques qui nous rappellent nos plus beaux moments","Tester une nouvelle recette d'un pays différent chaque mois et voyager depuis notre cuisine","Faire une photo dans chaque ville ou pays qu'on visite ensemble","Organiser une journée par mois où l'un des deux décide de tout : activité, repas et petites surprises","Chaque fin d'année, regarder toutes nos photos et vidéos pour revivre nos meilleurs souvenirs","Nous écrire une lettre à ouvrir dans 10 ans, pour raconter notre vie d'aujourd'hui, nos rêves et ce que nous aimons chez l'autre"] } ] },
  { t: "La veille du retour", b: [{ type: 'recap' }, { type: 'q', title: "Le programme de nos retrouvailles", items: [T("La première heure…"),T("La première nuit…"),T("Ce que tu as préféré dans ces trois semaines")] }] },
  { t: "Le jour des retrouvailles", b: [{ type: 'letter', key: 'd19letter' }, { type: 'coupons', items: ["Un massage","Un petit-déj au lit","Tu choisis le film, sans discuter","Une soirée surprise organisée par moi","Un resto de ton choix","Des câlins illimités","Une nuit où c'est toi qui décides de tout","Un massage qui dérape","Un réveil très spécial"] }] }
 ];
@@ -590,6 +590,15 @@ const GAMES = {
     h += `<div class="duo"><div><span class="who">Ton record</span>${mine ? mine.a : '–'}</div><div><span class="who">${NAMES[other]}</span>${theirs ? theirs.a : '<em>pas encore joué</em>'}</div></div>`;
     return h + `<canvas class="game" id="gm${k}" width="360" height="480"></canvas><button class="btn" data-g="catchgo" data-k="${k}" style="display:flex;margin:0 auto">Jouer</button>`;
   },
+  rank(n, i, blk) {
+    const k = `${n}_${i}`, doc = get(key(n, i, 'awen')), N = blk.items.length;
+    let h = `<h3>${esc(blk.title)}</h3><p class="intro">${esc(blk.intro)}</p>`;
+    const top = o => `<ol class="list">${o.map((x, r) => `<li style="${r < 5 ? 'font-weight:700' : 'opacity:.5'}">${esc(blk.items[x])}</li>`).join('')}</ol>`;
+    if (isOwner) return h + (doc ? `<p class="match">Les 5 premières, c'est acté !</p>` + top(doc.a) : `<div class="wait">Awen n'a pas encore fait son classement.</div>`);
+    if (doc && !editState['r' + k]) return h + `<p class="match">Nos 5 traditions, c'est acté !</p>` + top(doc.a) + `<button class="btn ghost" data-g="redit" data-k="${k}">Modifier mon classement</button>`;
+    const st = GS['r' + k] ||= { o: doc?.a ? [...doc.a] : [...Array(N).keys()] };
+    return h + st.o.map((x, r) => `<div style="display:flex;gap:8px;align-items:center;margin-top:8px;padding:10px;border-radius:14px;background:${r < 5 ? 'color-mix(in srgb,var(--coral) 14%,var(--bg))' : 'var(--bg)'}"><b style="font-family:Fredoka;font-size:20px;min-width:26px;color:var(--coral)">${r + 1}</b><span style="flex:1">${esc(blk.items[x])}</span><span style="display:flex;flex-direction:column;gap:4px"><button class="tl" data-g="rmove" data-k="${k}" data-r="${r}" data-d="-1" ${r === 0 ? 'disabled' : ''} aria-label="Monter">▲</button><button class="tl" data-g="rmove" data-k="${k}" data-r="${r}" data-d="1" ${r === N - 1 ? 'disabled' : ''} aria-label="Descendre">▼</button></span></div>${r === 4 ? '<p class="intro" style="text-align:center;margin:10px 0 0">— au-dessus de la ligne : les 5 qu\'on garde —</p>' : ''}`).join('') + `<button class="btn" data-g="rsave" data-k="${k}">Valider mon classement</button>`;
+  },
   kisses(n, i) {
     const { mine, theirs } = two(n, i), k = `${n}_${i}`;
     const m = (mine?.a || 0) + (GS.kiss || 0), o = theirs?.a || 0;
@@ -629,6 +638,9 @@ function renderPromises() {
 }
 let kissTimer = null;
 const GAMEACT = {
+  rmove(t) { const k = t.dataset.k, st = GS['r' + k], r = +t.dataset.r, d = +t.dataset.d; [st.o[r], st.o[r + d]] = [st.o[r + d], st.o[r]]; renderDay(); },
+  redit(t) { editState['r' + t.dataset.k] = true; renderDay(); },
+  async rsave(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number); if (await save(key(n, i, me), { a: GS['r' + k].o }, null)) { delete editState['r' + k]; renderDay(); renderGrid(); } },
   async spin(t) {
     const [n, i] = t.dataset.k.split('_').map(Number), blk = DAYS[n - 1].b[i], N = blk.items.length, idx = Math.floor(Math.random() * N);
     const sv = document.getElementById(`wh${n}_${i}`); busyGame = true; t.setAttribute('disabled', '');
@@ -735,10 +747,10 @@ function renderRecap() {
       if (it.kind === 'song') songs.push(`${esc(v)} <span class="miss">(${NAMES[w]})</span>`);
       if (k + 1 === 15 && it.kind === 'text') projets.push(`${esc(v)} <span class="miss">(${NAMES[w]})</span>`); });
   }); }));
-  const agree = [[1,1],[17,1]].map(([n, i]) => { const a = get(key(n, i, 'kevin'))?.a, b = get(key(n, i, 'awen'))?.a; if (!a || !b) return null; return Math.round(a.filter((v, x) => v === b[x]).length / a.length * 100); });
+  const agree = [[1,1],[4,0]].map(([n, i]) => { const a = get(key(n, i, 'kevin'))?.a, b = get(key(n, i, 'awen'))?.a; if (!a || !b) return null; return Math.round(a.filter((v, x) => v === b[x]).length / a.length * 100); });
   const answered = DAYS.reduce((s, d, k) => s + d.b.filter((b, i) => get(key(k + 1, i, 'kevin')) && get(key(k + 1, i, 'awen'))).length, 0);
   return `<h3>Nos trois semaines</h3><div class="polaroid" style="max-width:220px;margin:16px auto 22px;transform:rotate(-3deg)">${img(get('asset2')?.img)}<span>bientôt, on recommence</span></div>
-    <div class="duo"><div><span class="who">Ceci ou cela</span><span class="score" style="font-size:34px">${agree[0] ?? '–'} %</span></div><div><span class="who">Notre futur</span><span class="score" style="font-size:34px">${agree[1] ?? '–'} %</span></div></div>
+    <div class="duo"><div><span class="who">Ceci ou cela</span><span class="score" style="font-size:34px">${agree[0] ?? '–'} %</span></div><div><span class="who">Ceci ou cela coquin</span><span class="score" style="font-size:34px">${agree[1] ?? '–'} %</span></div></div>
     <p class="intro" style="margin-top:10px">${answered} jeux faits à deux depuis ton départ.</p>
     <label class="q">Notre playlist</label>${songs.length ? `<ul class="list">${songs.map(s => `<li>${s}</li>`).join('')}</ul>` : '<p class="intro">Encore vide.</p>'}
     <label class="q">Nos projets</label>${projets.length ? `<ul class="list">${projets.map(s => `<li>${s}</li>`).join('')}</ul>` : '<p class="intro">Encore vides.</p>'}`;

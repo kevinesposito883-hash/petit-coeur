@@ -269,13 +269,14 @@ const answerable = blk => !['note','letter','recap'].includes(blk.type);
 function blockState(n, i, blk) {
   if (!answerable(blk)) return null;
   if (blk.only && blk.only !== me) return { mine: true, theirs: !!get(key(n, i, other)) };
-  if (blk.type === 'coupons') return { mine: true, theirs: true };
+  if (blk.type === 'coupons') return null;
   if (blk.type === 'vocal') return { mine: !!get('vocal_' + me), theirs: !!get('vocal_' + other) };
   return { mine: !!get(key(n, i, me)), theirs: !!get(key(n, i, other)) };
 }
 function dayState(n) {
   const sts = DAYS[n - 1].b.map((b, i) => blockState(n, i, b)).filter(Boolean);
   const letterNew = DAYS[n - 1].b.some(b => b.type === 'letter' && me === 'awen' && get(b.key));
+  if (!sts.length) { const read = !!get(key(n, 9, 'awen')); return { todo: !isOwner && !read, news: false, both: read, letterNew }; }
   return { todo: sts.some(s => !s.mine), news: sts.some(s => !s.mine && s.theirs), both: sts.length > 0 && sts.every(s => s.mine && s.theirs), letterNew };
 }
 
@@ -722,7 +723,7 @@ const GAMEACT = {
 function renderLetter(n, i, blk) {
   const doc = get(blk.key);
   if (isOwner) {
-    return `<h3>Ta lettre pour Awen</h3><p class="intro">Elle la découvrira le jour ${n}. Tu peux l'écrire maintenant et la modifier jusque-là.</p><form data-form="letter" data-key="${blk.key}"><textarea rows="10" aria-label="Lettre">${esc(doc?.text || '')}</textarea><button class="btn" type="submit">Enregistrer la lettre</button><div class="err" hidden></div></form>`;
+    return `<h3>Ta lettre pour Awen</h3>${get(key(n, 9, 'awen')) ? '<p class="match">Awen a lu ta lettre.</p>' : ''}<p class="intro">Elle la découvrira le jour ${n}. Tu peux l'écrire maintenant et la modifier jusque-là.</p><form data-form="letter" data-key="${blk.key}"><textarea rows="10" aria-label="Lettre">${esc(doc?.text || '')}</textarea><button class="btn" type="submit">Enregistrer la lettre</button><div class="err" hidden></div></form>`;
   }
   return doc?.text ? `<div class="note">${esc(doc.text)}<span class="sig">Kevin</span></div>` : `<div class="note">Kevin est encore en train d'écrire cette lettre… reviens un peu plus tard.</div>`;
 }
@@ -791,10 +792,17 @@ function renderDay() {
   autoSurprise();
 }
 
+function markRead() {
+  const n = openDay;
+  if (!n || isOwner || !unlocked(n) || get(key(n, 9, 'awen'))) return;
+  if (DAYS[n - 1].b.some((b, i) => blockState(n, i, b))) return;
+  R[key(n, 9, 'awen')] = { read: true };
+  save(key(n, 9, 'awen'), { read: true }, null).then(() => renderGrid());
+}
 function route() {
   const m = location.hash.match(/^#jour-(\d+)$/);
   const n = m ? +m[1] : 0;
-  if (n >= 1 && n <= 19 && (unlocked(n) || isOwner)) { if (openDay !== n) { openDay = n; renderDay(); $('#day').scrollTop = 0; } $('#day').classList.add('on'); document.body.style.overflow = 'hidden'; }
+  if (n >= 1 && n <= 19 && (unlocked(n) || isOwner)) { if (openDay !== n) { openDay = n; renderDay(); $('#day').scrollTop = 0; } if (window.__loaded) markRead(); $('#day').classList.add('on'); document.body.style.overflow = 'hidden'; }
   else { openDay = 0; $('#day').classList.remove('on'); document.body.style.overflow = ''; renderGrid(); }
 }
 
@@ -914,6 +922,7 @@ async function load() {
     const fresh = res.r || {}; let changed = false;
     for (const k of new Set([...Object.keys(R), ...Object.keys(fresh)])) if (JSON.stringify(R[k]) !== JSON.stringify(fresh[k])) { changed = true; if (fresh[k] === undefined) delete R[k]; else R[k] = fresh[k]; }
     $('#banner').classList.remove('on');
+    if (!window.__loaded) { window.__loaded = true; markRead(); }
     if (changed) { paintHome(); route(); renderGrid(); if (openDay && !busyGame && !document.activeElement?.matches('textarea,input')) renderDay(); }
   } catch (e) {
     const b = $('#banner'); b.classList.add('on');

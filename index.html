@@ -136,6 +136,60 @@ input[type=range]{width:100%;accent-color:var(--coral);height:32px}
 .kiss:active{transform:scale(.94)}
 .big{font-family:Fredoka;font-size:clamp(48px,14vw,72px);color:var(--coral);text-align:center;line-height:1}
 .game{width:100%;max-width:360px;aspect-ratio:3/4;display:block;margin:10px auto;background:color-mix(in srgb,var(--coral) 10%,var(--card));border-radius:16px;touch-action:none}
+.book{margin:-18px;font-size:15px}
+.bk-cover{position:relative;border-radius:22px 22px 0 0;overflow:hidden;background:var(--plum);color:#fff1ec;min-height:420px;display:flex;align-items:flex-end}
+.bk-cover-pic{position:absolute;inset:0}.bk-cover-pic img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.bk-cover-t{position:relative;padding:24px;width:100%;background:linear-gradient(transparent,rgba(42,16,32,.92) 45%)}
+.bk-cover-t span{font:600 22px Caveat,cursive}.bk-cover-t h1{font-size:clamp(46px,13vw,64px);margin:0;color:#fff}.bk-cover-t p{margin:4px 0 14px;opacity:.85}
+.bk-stats{display:flex;gap:10px}.bk-stats div{flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:8px;text-align:center;font-size:13px}.bk-stats b{display:block;font:600 28px Fredoka;color:#ff5a4e}
+.bk-sec{padding:26px 18px 10px;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.bk-sec.in,.bk-cover{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.bk-sec{opacity:1;transform:none}}
+.bk-ch{text-align:center;margin-bottom:16px}.bk-ch span{font:700 13px Nunito;letter-spacing:.06em;color:var(--sea)}.bk-ch h2{font-size:32px;margin:4px 0}.bk-ch p{font:600 21px Caveat,cursive;color:var(--soft);margin:0}
+.bk-h3{font-size:21px;margin:22px 0 10px;text-align:center}
+.bk-note{font:500 23px/1.25 Caveat,cursive;background:#fffaf2;color:#3a1430;border-radius:4px;padding:16px 18px;margin:12px 4px;box-shadow:0 6px 16px rgba(0,0,0,.12);transform:rotate(-1deg);white-space:pre-wrap}
+.bk-note.small{font-size:20px;transform:rotate(1deg)}.bk-note span{display:block;text-align:right;color:#ff5a4e;margin-top:6px}
+.bk-pols{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:14px 0}
+.bk-pol{margin:0 -6px;width:min(46%,200px);background:#fff;padding:7px 7px 30px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.2);transform:rotate(var(--r));position:relative}
+.bk-pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.bk-pol figcaption{position:absolute;left:6px;right:6px;bottom:4px;font:600 15px/1.1 Caveat,cursive;color:#3a1430;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk-card{background:var(--bg);border-radius:16px;padding:12px;border:2px solid var(--line)}.bk-card small{display:block;font:700 12px Nunito;color:var(--sea);text-transform:capitalize}.bk-card p{margin:4px 0;font-size:14px}
+.bk-card i,.bk-pair i,.bk-post i,.bk-bubbles i{font-style:normal;font-weight:700;color:var(--coral);margin-right:6px;font-size:12px}
+.bk-hearts{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:20px 0}
+.bk-heart{width:104px;text-align:center}.bk-heart svg{width:84px;height:78px}.bk-heart b{display:block;font:600 24px Fredoka;color:var(--coral)}.bk-heart span{font-size:12px;color:var(--soft)}
+.bk-vs div{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}.bk-vs span{font-size:14px}.bk-vs b{font:600 15px Fredoka;color:var(--soft)}.bk-vs b.ok{color:var(--sea)}
+.bk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
+.bk-paper{background:#fffaf2;color:#3a1430;border-radius:6px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,.08)}.bk-paper h4{margin:0 0 6px;font:600 15px Fredoka}.bk-paper p{margin:4px 0}.bk-paper p.lie{text-decoration:line-through;opacity:.55}
+.bk-tag-big{background:color-mix(in srgb,var(--coral) 14%,var(--bg));border-radius:18px;padding:14px;text-align:center;font:600 19px Fredoka}.bk-tag-big small{display:block;font:700 12px Nunito;color:var(--soft);margin-bottom:4px}.bk-tag-big span{display:block}
+.bk-pair{margin:12px 0}.bk-pair h4{font:600 16px Fredoka;margin:0 0 6px}.bk-pair>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}.bk-pair p{margin:0;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px;white-space:pre-wrap}
+.bk-pair.dark p{background:rgba(255,255,255,.08)}
+.bk-vinyl{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bk-disc{width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(#1b0b14 0 3px,#2d1724 3px 5px);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:spin 8s linear infinite}
+.bk-disc span{width:58px;height:58px;border-radius:50%;background:var(--coral);box-shadow:inset 0 0 0 22px var(--coral),inset 0 0 0 26px #fff1ec}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.bk-disc{animation:none}}
+.bk-vinyl ol{width:100%;margin:0;padding:0 0 0 22px}.bk-vinyl li{padding:8px 0;border-bottom:1px dashed var(--line)}.bk-vinyl li i{float:right;font-style:normal;font-size:12px;color:var(--soft)}
+.bk-score{width:100%;border-collapse:collapse;background:#2a1020;color:#fff1ec;border-radius:16px;overflow:hidden;font-family:Fredoka}
+.bk-score th,.bk-score td{padding:10px;text-align:center}.bk-score tbody th{text-align:left;font-weight:500}.bk-score thead th{color:#12a4a0}.bk-score tr+tr{border-top:1px solid rgba(255,255,255,.1)}
+.bk-score td.win{color:#f7b32b;font-weight:600}.bk-score td.win::after{content:" ★"}
+.bk-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:14px 0}
+.bk-frame{margin:0;background:#fff;padding:8px;border:8px solid #c9a66b;box-shadow:0 8px 18px rgba(0,0,0,.2)}.bk-frame img{width:100%;display:block}.bk-frame figcaption{font:600 15px Caveat,cursive;color:#3a1430;text-align:center;margin-top:4px}
+.bk-dark{background:#2a1020;color:#ffe9e2;margin:10px 0}.bk-dark .bk-ch p{color:#c9a3b5}.bk-dark .bk-sec{padding-bottom:22px}
+.bk-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bk-tags span{background:#ff5a4e;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.bk-bars>div{margin:12px 0}.bk-bars span{font-size:13px}.bk-bars p{display:flex;align-items:center;gap:8px;margin:4px 0}.bk-bars p i{width:46px;color:#ff5a4e}.bk-bars em{height:12px;border-radius:6px;background:#ff5a4e;display:block}.bk-bars p.o em{background:#12a4a0}.bk-bars p.o i{color:#12a4a0}.bk-bars b{font:600 13px Fredoka}
+.bk-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bk-post{background:#fff3a8;color:#3a1430;padding:10px;transform:rotate(var(--r));box-shadow:0 4px 10px rgba(0,0,0,.12);font-size:13px}.bk-post:nth-child(3n+2){background:#ffd6e0}.bk-post:nth-child(3n){background:#cdeffd}.bk-post small{display:block;font:700 12px Nunito;margin-bottom:4px}.bk-post p{margin:3px 0}
+.bk-podium{display:flex;align-items:flex-end;gap:6px;margin-top:10px}.bk-podium div{flex:1;text-align:center}.bk-podium p{font-size:12px;margin:0 0 6px;min-height:50px;display:flex;align-items:flex-end;justify-content:center}
+.bk-podium b{display:block;border-radius:10px 10px 0 0;color:#fff;font:600 28px Fredoka;padding-top:8px}.bk-podium .p1 b{height:110px;background:#f7b32b}.bk-podium .p2 b{height:80px;background:#c9a3b5}.bk-podium .p3 b{height:60px;background:#e76f51}
+.bk-rest{margin:10px 0 0;padding-left:22px}.bk-rest li{margin:6px 0}
+.bk-ticket{display:flex;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#ff5a4e,#f7b32b);color:#fff;margin:12px 0;box-shadow:0 8px 20px rgba(255,90,78,.3)}
+.bk-ticket>div{flex:1;padding:16px;border-right:3px dashed rgba(255,255,255,.6)}.bk-ticket small{font-size:12px;opacity:.9}.bk-ticket b{display:block;font:600 26px Fredoka}.bk-ticket span{font-size:14px}
+.bk-ticket i{font:600 18px/1.1 Fredoka;font-style:normal;padding:16px;display:grid;place-items:center;text-align:center}
+.bk-ticket.small{margin:0;background:linear-gradient(135deg,#4a1d3a,#7b4bd6)}.bk-ticket.small b{font-size:17px}
+.bk-train{width:100%;display:block;margin:6px 0 14px}
+.bk-bubbles p{position:relative;background:var(--bg);border-radius:18px;padding:12px 14px;margin:10px 30px 10px 0;white-space:pre-wrap}.bk-bubbles p.awen{margin:10px 0 10px 30px;background:color-mix(in srgb,var(--sea) 16%,var(--bg))}
+.bk-end{text-align:center;font:600 34px Caveat,cursive;color:var(--coral);margin:26px 0 10px}
+.book .map .lf{height:300px}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 112px;padding:18px}.duo:not(.tight){grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -741,20 +795,121 @@ function renderLetter(n, i, blk) {
 }
 
 function renderRecap() {
-  const songs = [], projets = [];
-  DAYS.forEach((d, k) => d.b.forEach((b, i) => { if (b.type !== 'q') return; b.items.forEach((it, j) => {
-    ['kevin','awen'].forEach(w => { const v = get(key(k + 1, i, w))?.a?.[j]; if (!v) return;
-      if (it.kind === 'song') songs.push(`${esc(v)} <span class="miss">(${NAMES[w]})</span>`);
-      if (k + 1 === 15 && it.kind === 'text') projets.push(`${esc(v)} <span class="miss">(${NAMES[w]})</span>`); });
-  }); }));
-  const agree = [[1,1],[4,0]].map(([n, i]) => { const a = get(key(n, i, 'kevin'))?.a, b = get(key(n, i, 'awen'))?.a; if (!a || !b) return null; return Math.round(a.filter((v, x) => v === b[x]).length / a.length * 100); });
-  const answered = DAYS.reduce((s, d, k) => s + d.b.filter((b, i) => get(key(k + 1, i, 'kevin')) && get(key(k + 1, i, 'awen'))).length, 0);
-  return `<h3>Nos trois semaines</h3><div class="polaroid" style="max-width:220px;margin:16px auto 22px;transform:rotate(-3deg)">${img(get('asset2')?.img)}<span>bientôt, on recommence</span></div>
-    <div class="duo"><div><span class="who">Ceci ou cela</span><span class="score" style="font-size:34px">${agree[0] ?? '–'} %</span></div><div><span class="who">Ceci ou cela coquin</span><span class="score" style="font-size:34px">${agree[1] ?? '–'} %</span></div></div>
-    <p class="intro" style="margin-top:10px">${answered} jeux faits à deux depuis ton départ.</p>
-    <label class="q">Notre playlist</label>${songs.length ? `<ul class="list">${songs.map(s => `<li>${s}</li>`).join('')}</ul>` : '<p class="intro">Encore vide.</p>'}
-    <label class="q">Nos projets</label>${projets.length ? `<ul class="list">${projets.map(s => `<li>${s}</li>`).join('')}</ul>` : '<p class="intro">Encore vides.</p>'}`;
+  const A = (n, i, w) => get(key(n, i, w))?.a;
+  const both = (n, i) => [A(n, i, 'kevin'), A(n, i, 'awen')];
+  const items = (n, i) => DAYS[n - 1].b[i]?.items || [];
+  const W = ['kevin', 'awen'], NM = w => w === me ? 'Toi' : NAMES[w];
+  const pic = (src, cap, rot, cls = '') => img(src) ? `<figure class="bk-pol ${cls}" style="--r:${rot}deg">${img(src)}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` : '';
+  const ch = (no, title, sub, cls = '') => `<header class="bk-ch ${cls}"><span>Chapitre ${no}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>`;
+  const pct = (n, i) => { const [a, b] = both(n, i); if (!a || !b) return null; return Math.round(a.filter((v, x) => v === b[x]).length / a.length * 100); };
+  const heart = (p, label) => p == null ? '' : `<div class="bk-heart"><svg viewBox="0 0 24 22"><defs><clipPath id="hc${label.length}${p}"><rect x="0" y="${22 - 22 * p / 100}" width="24" height="22"/></clipPath></defs><path d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="none" stroke="#ff5a4e" stroke-width="1.4"/><path clip-path="url(#hc${label.length}${p})" d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="#ff5a4e"/></svg><b>${p} %</b><span>${esc(label)}</span></div>`;
+  const pair = (q, a, b, cls = '') => { if (/^data:/.test(a)) a = ''; if (/^data:/.test(b)) b = ''; return (a || b) ? `<div class="bk-pair ${cls}"><h4>${esc(q)}</h4><div><p><i>${NM('kevin')}</i>${esc(a || '…')}</p><p><i>${NM('awen')}</i>${esc(b || '…')}</p></div></div>` : ''; };
+  const sec = (html) => { const body = html.replace(/<header[\s\S]*?<\/header>/, ''); return (body.replace(/<[^>]+>/g, '').trim() || /<img|<svg|class="map"/.test(body)) ? `<section class="bk-sec">${html}</section>` : ''; };
+  let out = '';
+
+  // Couverture
+  const games = DAYS.reduce((s, d, k) => s + d.b.filter((b, i) => get(key(k + 1, i, 'kevin')) && get(key(k + 1, i, 'awen'))).length, 0);
+  const kiss = (A(18, 2, 'kevin') || 0) + (A(18, 2, 'awen') || 0);
+  out += `<div class="bk-cover"><div class="bk-cover-pic">${img(get('asset1')?.img)}</div><div class="bk-cover-t"><span>Le livre de</span><h1>Nous deux</h1><p>19 novembre → 7 décembre 2026</p><div class="bk-stats"><div><b>19</b>jours</div><div><b>${games}</b>jeux à deux</div><div><b>${kiss}</b>bisous</div></div></div></div>`;
+
+  // Ch 1 Le voyage
+  { let h = ch(1, 'Le voyage', 'Toi là-bas, moi ici… et le cœur entre les deux.');
+    const n1 = get('note1')?.text; if (n1) h += `<blockquote class="bk-note">${esc(n1)}<span>Kevin, le 19 novembre</span></blockquote>`;
+    const [k5, a5] = both(5, 0), a17 = A(17, 0, 'awen');
+    h += `<div class="bk-pols">${pic(a5?.[0], a5?.[1] || 'La Martinique', -4)}${pic(k5?.[0], k5?.[1] || 'Bordeaux', 3)}${pic(a17?.[0], 'Un moment marquant', -2)}</div>`;
+    if (a17?.[1]) h += `<blockquote class="bk-note small">${esc(a17[1])}<span>Awen</span></blockquote>`;
+    out += sec(h); }
+
+  // Ch 2 On se découvre
+  { let h = ch(2, 'On se découvre', 'Portraits, choix et pronostics.');
+    const [k2, a2] = both(2, 0), q2 = items(2, 0);
+    if (k2 || a2) h += `<div class="bk-cards">${q2.map((it, j) => `<div class="bk-card"><small>${esc(it.q.replace(/^Si tu étais (un|une) /, '').replace(' ?', ''))}</small><p><i>${NM('kevin')}</i>${esc(k2?.[j] || '…')}</p><p><i>${NM('awen')}</i>${esc(a2?.[j] || '…')}</p></div>`).join('')}</div>`;
+    h += `<div class="bk-hearts">${heart(pct(1, 1), 'Ceci ou cela')}${heart(pct(14, 0), 'Plutôt… ou plutôt ?')}</div>`;
+    const [k8, a8] = both(8, 0);
+    if (k8 && a8) h += `<h3 class="bk-h3">Nos pronostics</h3><div class="bk-vs">${items(8, 0).map((q, j) => `<div><span>${esc(q)}</span><b class="${k8[j] === a8[j] ? 'ok' : ''}">${k8[j] === a8[j] ? NAMES[k8[j]] : 'On n\'est pas d\'accord'}</b></div>`).join('')}</div>`;
+    out += sec(h); }
+
+  // Ch 3 Ce qui nous rapproche
+  { let h = ch(3, 'Ce qui nous rapproche', 'Nos petits secrets, nos mots doux.');
+    const [k6, a6] = both(6, 0);
+    if (k6 || a6) h += `<div class="bk-two">${W.map(w => { const d = A(6, 0, w); return d ? `<div class="bk-paper"><h4>Deux vérités, un mensonge · ${NM(w)}</h4>${d.s.map((x, j) => `<p class="${j === d.lie ? 'lie' : ''}">${esc(x)}</p>`).join('')}</div>` : ''; }).join('')}</div>`;
+    const [k6h, a6h] = both(6, 1), [k7s, a7s] = both(7, 1);
+    if (k6h || a6h) h += `<div class="bk-two">${W.map(w => { const p = A(6, 1, w); return p ? `<div class="bk-tag-big"><small>Phrase mystère de ${NM(w)}</small>${esc(p)}</div>` : ''; }).join('')}</div>`;
+    if (k7s || a7s) h += `<div class="bk-two">${W.map(w => { const p = A(7, 1, w); return p ? `<blockquote class="bk-note small">${esc(p)}<span>Message caché de ${NM(w)}</span></blockquote>` : ''; }).join('')}</div>`;
+    const [k10, a10] = both(10, 0);
+    if (k10 || a10) h += items(10, 0).map((it, j) => pair(qtx(it), k10?.[j], a10?.[j])).join('');
+    out += sec(h); }
+
+  // Ch 4 Notre playlist
+  { const songs = []; W.forEach(w => { const d = A(13, 0, w); if (d) [d[0], d[2]].forEach(x => x && songs.push([x, w])); });
+    const emo = W.map(w => [A(13, 1, w), w]).filter(x => x[0]);
+    if (songs.length || emo.length) { let h = ch(4, 'Notre playlist', 'La bande-son de ces trois semaines.');
+      h += `<div class="bk-vinyl"><div class="bk-disc"><span></span></div><ol>${songs.map(([s, w]) => `<li>${esc(s)}<i>${NM(w)}</i></li>`).join('')}</ol></div>`;
+      if (emo.length) h += `<div class="bk-two">${emo.map(([e, w]) => `<div class="bk-tag-big"><small>${NM(w)} en émojis</small><span style="font-size:34px">${esc(e.emo)}</span>${esc(e.ans)}</div>`).join('')}</div>`;
+      out += sec(h); } }
+
+  // Ch 5 Nos jeux
+  { const g = w => get(key(10, 1, 'g' + w))?.a, m = w => A(14, 1, w), c = w => A(17, 2, w), hm = w => get(key(6, 1, 'g' + w))?.a, ks = w => A(18, 2, w);
+    const rows = [
+      ['Attrape les cœurs', w => c(w) ?? null, (a, b) => a > b, v => v + ' cœurs'],
+      ['Puzzle', w => g(w)?.ms ?? null, (a, b) => a < b, v => (v / 1000).toFixed(1) + ' s'],
+      ['Memory', w => m(w)?.moves ?? null, (a, b) => a < b, v => v + ' coups'],
+      ['Mot mystère', w => hm(w) ? (hm(w).ok ? hm(w).err : 99) : null, (a, b) => a < b, v => v === 99 ? 'perdu' : v + ' erreur' + (v > 1 ? 's' : '')],
+      ['Bisous envoyés', w => ks(w) ?? null, (a, b) => a > b, v => v]
+    ].map(([t, f, better, fmt]) => { const a = f('kevin'), b = f('awen'); if (a == null && b == null) return ''; const win = a != null && b != null && a !== b ? (better(a, b) ? 'kevin' : 'awen') : null; return `<tr><th>${t}</th><td class="${win === 'kevin' ? 'win' : ''}">${a == null ? '–' : fmt(a)}</td><td class="${win === 'awen' ? 'win' : ''}">${b == null ? '–' : fmt(b)}</td></tr>`; }).join('');
+    const pk = W.map(w => [A(12, 1, w)?.[0], w]).filter(x => img(x[0]));
+    if (rows || pk.length) { let h = ch(5, 'Nos jeux', 'Le tableau des scores.');
+      if (rows) h += `<table class="bk-score"><thead><tr><th></th><th>${NM('kevin')}</th><th>${NM('awen')}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      if (pk.length) { const blk = DAYS[11].b[1]; h += `<div class="bk-frames">${pk.map(([s, w]) => `<figure class="bk-frame">${img(s)}<figcaption>« ${esc(blk.words[blk.pick[w]])} », par ${NM(w)}</figcaption></figure>`).join('')}</div>`; }
+      out += sec(h); } }
+
+  // Ch 6 Rien que nous
+  { let h = ch(6, 'Rien que nous', 'Les pages qu\'on ne montre à personne…', 'dark');
+    const [k3, a3] = both(3, 0), [k11, a11] = both(11, 0);
+    h += `<div class="bk-pols">${pic(a3?.[0], a3?.[1], -3)}${pic(k3?.[0], k3?.[1], 4)}${pic(a11?.[0], a11?.[1], 2)}${pic(k11?.[0], k11?.[1], -4)}</div>`;
+    h += `<div class="bk-hearts">${heart(pct(4, 0), 'Ceci ou cela coquin')}</div>`;
+    if (k11?.[2] || a11?.[2]) h += pair(items(11, 0)[2]?.q || 'Dans un lit, là, maintenant…', k11?.[2], a11?.[2], 'dark');
+    const [k12, a12] = both(12, 0);
+    if (k12 || a12) h += items(12, 0).map((it, j) => pair(qtx(it), k12?.[j], a12?.[j], 'dark')).join('');
+    const [k9, a9] = both(9, 0);
+    if (k9 && a9) { const ys = items(9, 0).filter((_, j) => k9[j] === 'o' && a9[j] === 'o'); if (ys.length) h += `<h3 class="bk-h3">Nos envies partagées</h3><div class="bk-tags">${ys.map(x => `<span>${esc(x)}</span>`).join('')}</div>`; }
+    const [k9g, a9g] = both(9, 1);
+    if (k9g || a9g) h += `<div class="bk-bars">${items(9, 1).map((q, j) => `<div><span>${esc(q)}</span>${k9g ? `<p><i>${NM('kevin')}</i><em style="width:${k9g[j]}%"></em><b>${k9g[j]}</b></p>` : ''}${a9g ? `<p class="o"><i>${NM('awen')}</i><em style="width:${a9g[j]}%"></em><b>${a9g[j]}</b></p>` : ''}</div>`).join('')}</div>`;
+    const s6 = sec(h); if (s6) out += `<div class="bk-dark">${s6}</div>`; }
+
+  // Ch 7 Notre futur
+  { let h = ch(7, 'Notre futur', 'Ce qu\'on s\'imagine, ensemble.');
+    if (A(5, 1, 'kevin') || A(5, 1, 'awen')) { GS['5_1'] ||= { pins: [] }; POST.push(() => drawMap('5_1', false)); h += `<h3 class="bk-h3">La carte de nos rêves</h3><div class="map" id="map5_1"></div><div class="bk-two">${W.map(w => { const p = A(5, 1, w); return p ? `<div class="bk-paper"><h4>${NM(w)}</h4>${p.map(x => `<p>${esc(x.name)}</p>`).join('')}</div>` : ''; }).join('')}</div>`; }
+    const [k15, a15] = both(15, 0), q15 = items(15, 0);
+    if (img(k15?.[3]) || img(a15?.[3])) h += `<h3 class="bk-h3">Notre futur, dessiné</h3><div class="bk-frames">${W.map(w => { const d = A(15, 0, w)?.[3]; return img(d) ? `<figure class="bk-frame">${img(d)}<figcaption>par ${NM(w)}</figcaption></figure>` : ''; }).join('')}</div>`;
+    if (k15 || a15) h += [0, 1, 2, 4].map(j => pair(qtx(q15[j]), k15?.[j], a15?.[j])).join('');
+    const [k7, a7] = both(7, 0);
+    if (k7 || a7) h += `<h3 class="bk-h3">Nos futures petites habitudes</h3><div class="bk-posts">${items(7, 0).map((it, j) => `<div class="bk-post" style="--r:${(j % 3 - 1) * 2}deg"><small>${esc(qtx(it).replace(/^Notre |^Le |^La /, ''))}</small><p><i>${NM('kevin')}</i>${esc(k7?.[j] || '…')}</p><p><i>${NM('awen')}</i>${esc(a7?.[j] || '…')}</p></div>`).join('')}</div>`;
+    const r17 = A(17, 1, 'awen');
+    if (r17) { const it = items(17, 1); h += `<h3 class="bk-h3">Nos 5 traditions</h3><div class="bk-podium">${[1, 0, 2].map(r => `<div class="p${r + 1}"><p>${esc(it[r17[r]])}</p><b>${r + 1}</b></div>`).join('')}</div><ol class="bk-rest" start="4">${[3, 4].map(r => `<li>${esc(it[r17[r]])}</li>`).join('')}</ol>`; }
+    out += sec(h); }
+
+  // Ch 8 Ce qui nous attend
+  { let h = ch(8, 'Ce qui nous attend', 'Les promesses de ces trois semaines.');
+    if (get('surprise3')) h += `<div class="bk-ticket"><div><small>Billet pour deux</small><b>PortAventura</b><span>Week-end du 18 décembre</span></div><i>18<br>DÉC</i></div>`;
+    const wl = DAYS[3].b[1], dz = W.map(w => [A(4, 1, w), w]).filter(x => x[0]?.ok);
+    if (dz.length) h += `<div class="bk-two">${dz.map(([d, w]) => `<div class="bk-ticket small"><div><small>Défi tiré par ${NM(w)}</small><b>${esc(wl.items[d.idx])}</b>${d.txt ? `<span>${esc(d.txt)}</span>` : ''}</div><i>À<br>VALOIR</i></div>`).join('')}</div>`;
+    const [k15, a15] = both(15, 0);
+    if (k15?.[5] || a15?.[5]) h += pair('La première chose qu\'on fait en se retrouvant', k15?.[5], a15?.[5]);
+    out += sec(h); }
+
+  // Dernière page : la gare
+  { const [k8b, a8b] = both(8, 1), [k8, a8] = both(8, 0); let h = `<header class="bk-ch"><span>Dernière page</span><h2>Demain, à la gare…</h2></header>`;
+    h += `<svg class="bk-train" viewBox="0 0 320 90"><rect x="0" y="74" width="320" height="6" rx="3" fill="#4a1d3a"/><rect x="20" y="30" width="190" height="40" rx="12" fill="#ff5a4e"/><rect x="200" y="36" width="60" height="34" rx="14" fill="#ff5a4e"/>${[0, 1, 2, 3].map(x => `<rect x="${34 + x * 42}" y="38" width="30" height="16" rx="4" fill="#fff1ec"/>`).join('')}<circle cx="60" cy="74" r="7" fill="#4a1d3a"/><circle cx="170" cy="74" r="7" fill="#4a1d3a"/><circle cx="230" cy="74" r="7" fill="#4a1d3a"/><path d="M290 66c-6-5-10-9-10-14a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 5-4 9-10 14z" fill="#ff5a4e"/></svg>`;
+    if (k8b || a8b) h += `<div class="bk-bubbles">${W.map(w => { const t = A(8, 1, w)?.[0]; return t ? `<p class="${w}"><i>${NM(w)}</i>Le 7 décembre, à la gare, on… ${esc(t)}</p>` : ''; }).join('')}</div>`;
+    if (k8 || a8) { const q = items(8, 0); h += `<div class="bk-vs">${[0, 7].map(j => `<div><span>${esc(q[j])}</span><b>${NM('kevin')} parie sur ${k8 ? NAMES[k8[j]] : '…'} · ${NM('awen')} parie sur ${a8 ? NAMES[a8[j]] : '…'}</b></div>`).join('')}</div>`; }
+    h += `<p class="bk-end">Plus qu'un dodo.</p>`;
+    out += sec(h); }
+
+  POST.push(() => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }); document.querySelectorAll('.bk-sec,.bk-cover').forEach(el => io.observe(el)); });
+  return `<div class="book">${out}</div>`;
 }
+function qtx(it) { return (me === 'kevin' && it?.qk) ? it.qk : (it?.q || ''); }
 
 function renderCoupons(n, i, blk) {
   const used = get(key(n, i, 'awen'))?.used || [];

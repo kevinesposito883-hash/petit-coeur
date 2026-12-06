@@ -256,7 +256,7 @@ const DAYS = [
  { t: "Une lettre pour toi", b: [{ type: 'letter', key: 'd16letter' }] },
  { t: "Un moment marquant", b: [
    { type: 'q', only: 'awen', items: [P("Un moment marquant de tes trois semaines en Martinique"),T("Raconte-moi")] },
-   { type: 'rank', title: "Nos traditions", intro: "Classe ces traditions de ta préférée à la moins préférée, avec les flèches. On actera les 5 premières !",
+   { type: 'rank', only: 'awen', title: "Nos traditions", intro: "Classe ces traditions de ta préférée à la moins préférée, avec les flèches. On actera les 5 premières !",
      items: ["Prendre une photo ensemble au même endroit chaque année pour voir notre évolution","Créer une boîte à souvenirs et y glisser des tickets, des photos et des petits mots de nos aventures","Organiser un week-end surprise chacun notre tour, une fois par an","Écrire chacun une liste de 5 choses à vivre ensemble dans l'année et essayer de toutes les réaliser","Créer une playlist avec les musiques qui nous rappellent nos plus beaux moments","Tester une nouvelle recette d'un pays différent chaque mois et voyager depuis notre cuisine","Faire une photo dans chaque ville ou pays qu'on visite ensemble","Organiser une journée par mois où l'un des deux décide de tout : activité, repas et petites surprises","Chaque fin d'année, regarder toutes nos photos et vidéos pour revivre nos meilleurs souvenirs","Nous écrire une lettre à ouvrir dans 10 ans, pour raconter notre vie d'aujourd'hui, nos rêves et ce que nous aimons chez l'autre"] } ] },
  { t: "La veille du retour", b: [{ type: 'recap' }, { type: 'skip' }] },
  { t: "Le jour des retrouvailles", b: [{ type: 'letter', key: 'd19letter' }, { type: 'coupons', items: ["Un massage","Un petit-déj au lit","Tu choisis le film, sans discuter","Une soirée surprise organisée par moi","Un resto de ton choix","Des câlins illimités","Une nuit où c'est toi qui décides de tout","Un massage qui dérape","Un réveil très spécial"] }] }
@@ -300,7 +300,7 @@ function mqDayIndex() { // jour du séjour selon l'heure de Martinique : 1 = 19 
   return Math.round((t - Date.UTC(2026, 10, 18)) / 864e5);
 }
 const dateOf = n => new Date(Date.UTC(2026, 10, 18 + n)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const unlocked = n => n <= mqDayIndex();
+const unlocked = n => n <= mqDayIndex() || n === 19;
 
 function tick() {
   const today = mqDayIndex();

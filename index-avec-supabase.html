@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Petit cœur">
+<meta name="theme-color" content="#4a1d3a">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>Petit cœur tout mou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff1ec,#1f0f19);--card:light-dark(#ffffff,#2d1724);--ink:light-dark(#3a1430,#ffe9e2);
+--soft:light-dark(#8a5a73,#c9a3b5);--coral:#ff5a4e;--plum:light-dark(#4a1d3a,#ffb3a8);--sea:#12a4a0;
+--line:light-dark(#f3d3ca,#4a2a3b);--lock:light-dark(#f6ddd5,#3a2030)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+.hand{font-family:Caveat,cursive}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,16px) 60px}
+.hello{font-size:15px;color:var(--soft);margin-bottom:6px}
+.hero{background:var(--plum);color:light-dark(#fff1ec,#2a1020);border-radius:28px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:18px;align-items:center;position:relative;overflow:hidden}
+.dodo{font-family:Fredoka;font-size:clamp(64px,17vw,104px);line-height:.9;font-weight:600;color:var(--coral)}
+.dodo small{display:block;font-size:22px;color:inherit;margin-top:6px}
+.until{font-size:15px;opacity:.85;margin-top:8px}
+.polaroid[hidden]{display:none}.polaroid{background:#fff;padding:8px 8px 30px;border-radius:6px;transform:rotate(4deg);box-shadow:0 10px 24px rgba(0,0,0,.25);position:relative}
+.polaroid img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px}
+.polaroid span{position:absolute;bottom:4px;left:0;right:0;text-align:center;color:#4a1d3a;font:600 18px Caveat,cursive}
+.trip{grid-column:1/-1;position:relative}
+.trip svg{width:100%;height:auto;display:block;overflow:visible}
+.trip .lbl{font:700 24px Nunito,sans-serif;fill:currentColor}
+.clocks{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+.clocks div{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px}
+.clocks b{font-family:Fredoka;font-weight:600}
+.news{margin:18px 0 0;padding:14px 16px;border-radius:18px;background:var(--card);border:2px solid var(--sea);font-weight:700;cursor:pointer;display:none}
+.news.on{display:block}
+h2.sec{font-size:26px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.cell{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;border-radius:18px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;padding:10px;position:relative;transition:transform .2s}
+.cell:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.cell .n{font-family:Fredoka;font-size:30px;font-weight:600;line-height:1}
+.cell .d{font-size:12px;color:var(--soft)}
+.cell .t{font-size:12px;font-weight:700;line-height:1.2}
+.cell.locked{background:var(--lock);border-color:transparent;cursor:default;color:var(--soft)}
+.cell.today{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 30%,transparent)}
+.cell.done{background:color-mix(in srgb,var(--coral) 14%,var(--card))}
+.cell .dot{position:absolute;top:9px;right:9px;width:12px;height:12px;border-radius:50%;background:var(--sea)}
+.cell .heart{position:absolute;top:8px;right:8px;width:16px;height:16px;fill:var(--coral)}
+.cell.preview{opacity:.75;border-style:dashed}
+@media(prefers-reduced-motion:no-preference){.cell:not(.locked):active{transform:scale(.96)}}
+.day{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5;display:none}
+.day.on{display:block}
+.back{all:unset;cursor:pointer;font-weight:700;color:var(--soft);padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.back:focus-visible{outline:3px solid var(--sea)}
+.dayhead .k{font-size:14px;color:var(--soft);font-weight:700}
+.dayhead h1{font-size:clamp(32px,8vw,46px);margin:4px 0 6px}
+.block{background:var(--card);border-radius:22px;padding:18px;margin-top:18px;border:1px solid var(--line)}
+.block h3{font-size:22px;margin-bottom:4px}
+.block .intro{color:var(--soft);margin:0 0 12px}
+.note{font-family:Caveat,cursive;font-size:26px;line-height:1.25;white-space:pre-wrap}
+.note .sig{display:block;text-align:right;margin-top:8px;color:var(--coral)}
+label.q{display:block;font-weight:700;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--sea)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--coral);color:#fff;font-weight:700;border-radius:999px;padding:12px 22px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;margin-top:16px}
+.btn:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--soft);border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.pairs{display:grid;gap:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair .qq{grid-column:1/-1;font-weight:700;margin-top:6px}
+.opt{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;border:2px solid var(--line);border-radius:14px;padding:10px;min-height:44px;font-weight:700}
+.opt.sel{background:var(--sea);border-color:var(--sea);color:#fff}
+.opt:focus-visible{outline:3px solid var(--coral)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.duo>div{background:var(--bg);border-radius:14px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.duo .who{display:block;font-size:13px;font-weight:700;color:var(--coral);margin-bottom:2px;white-space:normal}
+.duo img,.solo img{width:100%;border-radius:10px;display:block;margin-top:4px}
+.wait{margin-top:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--sea) 14%,transparent);font-weight:700}
+.score{font-family:Fredoka;font-size:44px;color:var(--coral);line-height:1}
+.match{font-size:13px;font-weight:700;color:var(--sea)}
+.miss{font-size:13px;font-weight:700;color:var(--soft)}
+.file{display:block;margin-top:4px;font:15px Nunito}
+.pv{max-width:220px;border-radius:12px;margin-top:8px;display:block}
+.coupon{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px dashed var(--coral);border-radius:16px;padding:12px 14px;margin-top:10px}
+.coupon b{font-family:Fredoka;font-weight:600;font-size:18px}
+.coupon.used{opacity:.55;border-style:solid}
+.coupon .btn{margin:0;padding:8px 16px}
+.list{margin:8px 0 0;padding-left:20px}
+.list li{margin:4px 0}
+.banner{background:var(--card);border:2px solid var(--coral);border-radius:16px;padding:12px 14px;margin-top:14px;font-weight:600;display:none}
+.banner.on{display:block}
+.err{color:var(--coral);font-weight:700;margin-top:10px}
+footer{color:var(--soft);font-size:13px;text-align:center;margin-top:40px}
+.modal{position:fixed;inset:0;background:rgba(36,18,28,.75);z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.modal iframe{width:100%;height:55vh;border:0;border-radius:12px;background:#fff;margin-top:12px}
+.modal img{max-width:100%;border-radius:12px;margin-top:12px}
+.gift{width:84px;height:84px;margin:0 auto 8px;display:block}
+.draw canvas{width:100%;aspect-ratio:4/3;background:#fff;border:2px solid var(--line);border-radius:14px;touch-action:none;display:block}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sw{all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+.sw.sel{border-color:var(--ink)}
+.tl{all:unset;cursor:pointer;padding:6px 12px;min-height:34px;border-radius:999px;border:2px solid var(--line);font-weight:700;font-size:14px;display:inline-flex;align-items:center}
+.tl.sel{background:var(--sea);border-color:var(--sea);color:#fff}
+.sub{border-top:2px dashed var(--line);margin-top:22px;padding-top:6px}
+.wheel{position:relative;max-width:300px;margin:10px auto}
+.wheel svg{width:100%;display:block;transform-origin:50% 50%}
+.wheel .pin{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--ink)}
+.hm{font:600 26px Fredoka,sans-serif;letter-spacing:4px;text-align:center;margin:14px 0;overflow-wrap:anywhere}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.keys button{all:unset;cursor:pointer;text-align:center;padding:8px 0;border-radius:10px;border:2px solid var(--line);font-weight:700}
+.keys button[disabled]{opacity:.3}
+.scr{position:relative;border-radius:16px;overflow:hidden;min-height:120px}
+.scr-in{padding:16px}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:4px 0 8px}
+.bar i{display:block;height:100%;background:var(--coral)}
+.bar.o i{background:var(--sea)}
+input[type=range]{width:100%;accent-color:var(--coral);height:32px}
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:330px;margin:10px auto}
+.pz button{all:unset;cursor:pointer;aspect-ratio:1;background-size:300% 300%;border-radius:6px;outline:3px solid transparent}
+.pz button.sel{outline-color:var(--sea)}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mem button{all:unset;cursor:pointer;aspect-ratio:1;border-radius:12px;background:var(--plum);background-size:cover;background-position:center}
+.mem button.up{background-color:#fff}
+.mem button.ok{opacity:.55}
+.map .lf{height:min(62vh,440px);border-radius:14px;position:relative;z-index:0;font:inherit}
+.kiss{all:unset;cursor:pointer;display:block;margin:10px auto;width:150px;height:150px}
+.kiss:active{transform:scale(.94)}
+.big{font-family:Fredoka;font-size:clamp(48px,14vw,72px);color:var(--coral);text-align:center;line-height:1}
+.game{width:100%;max-width:360px;aspect-ratio:3/4;display:block;margin:10px auto;background:color-mix(in srgb,var(--coral) 10%,var(--card));border-radius:16px;touch-action:none}
+.book{margin:-18px;font-size:15px}
+.bk-cover{position:relative;border-radius:22px 22px 0 0;overflow:hidden;background:var(--plum);color:#fff1ec;min-height:420px;display:flex;align-items:flex-end}
+.bk-cover-pic{position:absolute;inset:0}.bk-cover-pic img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.bk-cover-t{position:relative;padding:24px;width:100%;background:linear-gradient(transparent,rgba(42,16,32,.92) 45%)}
+.bk-cover-t span{font:600 22px Caveat,cursive}.bk-cover-t h1{font-size:clamp(46px,13vw,64px);margin:0;color:#fff}.bk-cover-t p{margin:4px 0 14px;opacity:.85}
+.bk-stats{display:flex;gap:10px}.bk-stats div{flex:1;background:rgba(255,255,255,.12);border-radius:14px;padding:8px;text-align:center;font-size:13px}.bk-stats b{display:block;font:600 28px Fredoka;color:#ff5a4e}
+.bk-sec{padding:26px 18px 10px;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.bk-sec.in,.bk-cover{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.bk-sec{opacity:1;transform:none}}
+.bk-ch{text-align:center;margin-bottom:16px}.bk-ch span{font:700 13px Nunito;letter-spacing:.06em;color:var(--sea)}.bk-ch h2{font-size:32px;margin:4px 0}.bk-ch p{font:600 21px Caveat,cursive;color:var(--soft);margin:0}
+.bk-h3{font-size:21px;margin:22px 0 10px;text-align:center}
+.bk-note{font:500 23px/1.25 Caveat,cursive;background:#fffaf2;color:#3a1430;border-radius:4px;padding:16px 18px;margin:12px 4px;box-shadow:0 6px 16px rgba(0,0,0,.12);transform:rotate(-1deg);white-space:pre-wrap}
+.bk-note.small{font-size:20px;transform:rotate(1deg)}.bk-note span{display:block;text-align:right;color:#ff5a4e;margin-top:6px}
+.bk-pols{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:14px 0}
+.bk-pol{margin:0 -6px;width:min(46%,200px);background:#fff;padding:7px 7px 30px;border-radius:4px;box-shadow:0 8px 18px rgba(0,0,0,.2);transform:rotate(var(--r));position:relative}
+.bk-pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px}
+.bk-pol figcaption{position:absolute;left:6px;right:6px;bottom:4px;font:600 15px/1.1 Caveat,cursive;color:#3a1430;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk-card{background:var(--bg);border-radius:16px;padding:12px;border:2px solid var(--line)}.bk-card small{display:block;font:700 12px Nunito;color:var(--sea);text-transform:capitalize}.bk-card p{margin:4px 0;font-size:14px}
+.bk-card i,.bk-pair i,.bk-post i,.bk-bubbles i{font-style:normal;font-weight:700;color:var(--coral);margin-right:6px;font-size:12px}
+.bk-hearts{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin:20px 0}
+.bk-heart{width:104px;text-align:center}.bk-heart svg{width:84px;height:78px}.bk-heart b{display:block;font:600 24px Fredoka;color:var(--coral)}.bk-heart span{font-size:12px;color:var(--soft)}
+.bk-vs div{display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}.bk-vs span{font-size:14px}.bk-vs b{font:600 15px Fredoka;color:var(--soft)}.bk-vs b.ok{color:var(--sea)}
+.bk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:12px 0}
+.bk-paper{background:#fffaf2;color:#3a1430;border-radius:6px;padding:12px 14px;box-shadow:0 4px 12px rgba(0,0,0,.08)}.bk-paper h4{margin:0 0 6px;font:600 15px Fredoka}.bk-paper p{margin:4px 0}.bk-paper p.lie{text-decoration:line-through;opacity:.55}
+.bk-tag-big{background:color-mix(in srgb,var(--coral) 14%,var(--bg));border-radius:18px;padding:14px;text-align:center;font:600 19px Fredoka}.bk-tag-big small{display:block;font:700 12px Nunito;color:var(--soft);margin-bottom:4px}.bk-tag-big span{display:block}
+.bk-pair{margin:12px 0}.bk-pair h4{font:600 16px Fredoka;margin:0 0 6px}.bk-pair>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}.bk-pair p{margin:0;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px;white-space:pre-wrap}
+.bk-pair.dark p{background:rgba(255,255,255,.08)}
+.bk-vinyl{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bk-disc{width:170px;height:170px;border-radius:50%;background:repeating-radial-gradient(#1b0b14 0 3px,#2d1724 3px 5px);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:spin 8s linear infinite}
+.bk-disc span{width:58px;height:58px;border-radius:50%;background:var(--coral);box-shadow:inset 0 0 0 22px var(--coral),inset 0 0 0 26px #fff1ec}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.bk-disc{animation:none}}
+.bk-vinyl ol{width:100%;margin:0;padding:0 0 0 22px}.bk-vinyl li{padding:8px 0;border-bottom:1px dashed var(--line)}.bk-vinyl li i{float:right;font-style:normal;font-size:12px;color:var(--soft)}
+.bk-score{width:100%;border-collapse:collapse;background:#2a1020;color:#fff1ec;border-radius:16px;overflow:hidden;font-family:Fredoka}
+.bk-score th,.bk-score td{padding:10px;text-align:center}.bk-score tbody th{text-align:left;font-weight:500}.bk-score thead th{color:#12a4a0}.bk-score tr+tr{border-top:1px solid rgba(255,255,255,.1)}
+.bk-score td.win{color:#f7b32b;font-weight:600}.bk-score td.win::after{content:" ★"}
+.bk-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin:14px 0}
+.bk-frame{margin:0;background:#fff;padding:8px;border:8px solid #c9a66b;box-shadow:0 8px 18px rgba(0,0,0,.2)}.bk-frame img{width:100%;display:block}.bk-frame figcaption{font:600 15px Caveat,cursive;color:#3a1430;text-align:center;margin-top:4px}
+.bk-dark{background:#2a1020;color:#ffe9e2;margin:10px 0}.bk-dark .bk-ch p{color:#c9a3b5}.bk-dark .bk-sec{padding-bottom:22px}
+.bk-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bk-tags span{background:#ff5a4e;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.bk-bars>div{margin:12px 0}.bk-bars span{font-size:13px}.bk-bars p{display:flex;align-items:center;gap:8px;margin:4px 0}.bk-bars p i{width:46px;color:#ff5a4e}.bk-bars em{height:12px;border-radius:6px;background:#ff5a4e;display:block}.bk-bars p.o em{background:#12a4a0}.bk-bars p.o i{color:#12a4a0}.bk-bars b{font:600 13px Fredoka}
+.bk-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bk-post{background:#fff3a8;color:#3a1430;padding:10px;transform:rotate(var(--r));box-shadow:0 4px 10px rgba(0,0,0,.12);font-size:13px}.bk-post:nth-child(3n+2){background:#ffd6e0}.bk-post:nth-child(3n){background:#cdeffd}.bk-post small{display:block;font:700 12px Nunito;margin-bottom:4px}.bk-post p{margin:3px 0}
+.bk-podium{display:flex;align-items:flex-end;gap:6px;margin-top:10px}.bk-podium div{flex:1;text-align:center}.bk-podium p{font-size:12px;margin:0 0 6px;min-height:50px;display:flex;align-items:flex-end;justify-content:center}
+.bk-podium b{display:block;border-radius:10px 10px 0 0;color:#fff;font:600 28px Fredoka;padding-top:8px}.bk-podium .p1 b{height:110px;background:#f7b32b}.bk-podium .p2 b{height:80px;background:#c9a3b5}.bk-podium .p3 b{height:60px;background:#e76f51}
+.bk-rest{margin:10px 0 0;padding-left:22px}.bk-rest li{margin:6px 0}
+.bk-ticket{display:flex;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#ff5a4e,#f7b32b);color:#fff;margin:12px 0;box-shadow:0 8px 20px rgba(255,90,78,.3)}
+.bk-ticket>div{flex:1;padding:16px;border-right:3px dashed rgba(255,255,255,.6)}.bk-ticket small{font-size:12px;opacity:.9}.bk-ticket b{display:block;font:600 26px Fredoka}.bk-ticket span{font-size:14px}
+.bk-ticket i{font:600 18px/1.1 Fredoka;font-style:normal;padding:16px;display:grid;place-items:center;text-align:center}
+.bk-ticket.small{margin:0;background:linear-gradient(135deg,#4a1d3a,#7b4bd6)}.bk-ticket.small b{font-size:17px}
+.bk-train{width:100%;display:block;margin:6px 0 14px}
+.bk-bubbles p{position:relative;background:var(--bg);border-radius:18px;padding:12px 14px;margin:10px 30px 10px 0;white-space:pre-wrap}.bk-bubbles p.awen{margin:10px 0 10px 30px;background:color-mix(in srgb,var(--sea) 16%,var(--bg))}
+.bk-end{text-align:center;font:600 34px Caveat,cursive;color:var(--coral);margin:26px 0 10px}
+.book .map .lf{height:300px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 112px;padding:18px}.duo:not(.tight){grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="wrap" id="home">
+  <div class="hello" id="hello">Coucou petit cœur tout mou</div>
+  <section class="hero" aria-label="Compte à rebours">
+    <div>
+      <div class="dodo"><span id="dodo">…</span><small id="dodoLbl">dodos avant de se retrouver</small></div>
+      <div class="until">Jusqu'au 7 décembre, quand l'avion te ramène jusqu'à moi</div>
+    </div>
+    <div class="polaroid" id="pol1" hidden><img id="ph1" alt="Kevin et Awen"><span>nous deux</span></div>
+    <div class="trip">
+      <svg viewBox="0 0 600 140" role="img" aria-label="Le trajet de la Martinique jusqu'à moi">
+        <path id="arc" d="M30 95 C 180 -10, 420 -10, 570 70" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+        <path id="done" d="M30 95 C 180 -10, 420 -10, 570 70" fill="none" stroke="#ff5a4e" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="30" cy="95" r="6" fill="#12a4a0"/><circle cx="570" cy="70" r="6" fill="#ff5a4e"/>
+        <text class="lbl" x="10" y="132">Martinique</text><text class="lbl" x="590" y="104" text-anchor="end">Moi</text>
+        <g id="plane"><path d="M-14 0 L14 0 M2 0 L-6 -11 L-1 -11 L9 0 L-1 11 L-6 11 Z M-12 0 L-15 -5 L-13 -5 L-9 0 L-13 5 L-15 5 Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g>
+      </svg>
+    </div>
+    <div class="clocks"><div><span id="lMq">Chez toi, en Martinique</span> <b id="cMq">--:--</b></div><div><span id="lBx">Chez moi, à Bordeaux</span> <b id="cBx">--:--</b></div></div>
+  </section>
+  <div class="news" id="news" role="button" tabindex="0"></div>
+  <div class="banner" id="banner"></div>
+  <div class="block" id="kpanel" hidden><h3>Les photos de la page d'accueil</h3><p class="intro">Visible seulement par toi. Choisis les deux photos de vous (la première s'affiche en haut, la seconde dans le récap de la veille du retour).</p><label class="q" for="up1">Photo 1</label><input class="file" type="file" accept="image/*" id="up1" data-asset="asset1"><label class="q" for="up2">Photo 2</label><input class="file" type="file" accept="image/*" id="up2" data-asset="asset2"><div class="err" id="kerr" hidden></div><p class="intro" id="kok"></p></div>
+  <h2 class="sec">Une case par jour</h2>
+  <div class="grid" id="grid"></div>
+  <footer class="hand" style="font-size:22px">fait avec beaucoup d'amour, depuis Bordeaux</footer>
+</main>
+<section class="day" id="day" aria-live="polite"><div class="wrap" id="dayIn"></div></section>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="mbox"></div></div>
+
+<script>
+{
+const T = (q, qk) => ({ kind: 'text', q, qk });
+const P = (q, qk, optional) => ({ kind: 'photo', q, qk, optional });
+const S = (q, qk) => ({ kind: 'song', q, qk });
+const D = (q, qk) => ({ kind: 'draw', q, qk });
+const isPic = k => k === 'photo' || k === 'draw';
+const DAYS = [
+ { t: "Bon voyage, petit cœur", b: [
+   { type: 'note', key: 'note1' },
+   { type: 'choices', title: "Ceci ou cela", intro: "Choisis vite, sans réfléchir. On verra à quel point on se ressemble.",
+     items: [["Plage","Montagne"],["Café","Thé"],["Chien","Chat"],["Lève-tôt","Couche-tard"],["Sucré","Salé"],["Film","Série"],["Pizza","Sushis"],["Grasse mat'","Petit-déj dehors"],["Concert","Soirée canapé"],["Mer","Piscine"]].map(o => ({ opts: o })) } ] },
+ { t: "Le portrait chinois", b: [{ type: 'q', intro: "Réponds au premier truc qui te vient.", items: [T("Si tu étais un plat ?"),T("Si tu étais une ville ?"),T("Si tu étais une chanson ?"),T("Si tu étais un animal ?"),T("Si tu étais une saison ?"),T("Si tu étais un objet ?")] }] },
+ { t: "Défi photo olé olé", b: [{ type: 'q', surprise: 'surprise3', intro: "Chacun de son côté, et c'est toi qui choisis jusqu'où tu vas…", items: [P("Une photo de toi qui va me faire regretter de ne pas être là","Une photo de moi qui va te faire regretter de ne pas être là"),T("Une petite légende ?")] }] },
+ { t: "Ceci ou cela, version coquine", b: [{ type: 'choices', title: "Ceci ou cela, version coquine", intro: "Toujours sans réfléchir… mais là, c'est nous deux qu'on imagine.",
+   items: [["Le matin","Le soir"],["Lumière allumée","Lumière éteinte"],["Tendre","Sauvage"],["Prendre son temps","L'urgence"],["Chuchoter","Le dire franchement"],["Mener","Se laisser mener"],["Le lit","Ailleurs"],["Habillé·e qui se déshabille","Déjà nu·e"],["Des préliminaires qui durent","Droit au but"],["Les yeux dans les yeux","Les yeux bandés"],["En silence","Qu'on s'entende"],["Câlin après","Fringale après"]].map(o => ({ opts: o })) }] },
+ { t: "Défi photo : la Martinique", b: [{ type: 'q', intro: "Toi tu m'envoies la Martinique, moi je t'envoie Bordeaux. On compare.", items: [P("Ta première vue de la Martinique","Ma vue de Bordeaux aujourd'hui"),T("Une petite légende ?")] }] },
+ { t: "Deux vérités, un mensonge : spécial nous", b: [{ type: 'truths', intro: "Écris trois phrases sur ce que tu as ressenti ou pensé pendant notre premier mois ensemble : deux vraies, une fausse. Coche la fausse. Ensuite, chacun essaie de démasquer l'autre." }] },
+ { t: "Nos futures petites habitudes", b: [{ type: 'q', intro: "On s'imagine déjà au quotidien… Réponds comme tu le vois.", items: [T("Notre plat signature, qu'on cuisinera ensemble"),T("Notre playlist de cuisine"),T("Notre petit mot avant de dormir"),T("Notre façon de se dire bonjour le matin"),T("Notre rituel quand l'un de nous rentre du travail"),T("Notre activité du dimanche quand il pleut"),T("Notre tradition de Noël à nous deux"),T("Notre photo à refaire chaque année, au même endroit"),T("Notre petit rituel du dimanche matin… au lit"),T("Notre mot de code pour dire « j'ai envie de toi » devant les autres")] }] },
+ { t: "Les pronostics", b: [{ type: 'vote', intro: "On ne juge pas le passé, on parie sur la suite ! Je fais mes pronostics de mon côté.",
+   items: ["Qui va pleurer à la gare le 7 ?","Qui va parler d'emménager ensemble en premier ?","Qui va présenter l'autre à sa famille en premier ?","Qui va oublier un anniversaire de couple ?","Qui va dire « je t'aime » le plus souvent cette année ?","Qui va faire la première crise de jalousie ?","Qui va proposer le premier voyage à deux ?","Qui va courir le premier vers l'autre sur le quai ?"] }] },
+ { t: "Le jeu des envies", b: [{ type: 'envies', intro: "Réponds oui, non ou peut-être à chaque envie. À la fin, seules celles où on est partants tous les deux s'affichent. Les « non » ne sont jamais montrés, promis.",
+   items: ["Un bain à deux, bougies allumées","Un massage à l'huile, sans limite de temps","Un week-end entier sans sortir du lit","Une douche à deux","Une nuit à l'hôtel, juste pour ça","Des messages coquins en pleine journée, pendant que l'autre travaille","Une tenue choisie par l'autre","Les yeux bandés","Ailleurs que dans la chambre","Un strip-tease","Un jeu de rôle","Se laisser attacher, tout doucement","Tester un jouet à deux","Un endroit où on pourrait se faire surprendre"] }] },
+ { t: "Ce qui me fait du bien", b: [{ type: 'q', items: [T("Comment tu aimes qu'on te montre de l'amour"),T("Le petit geste qui te fait fondre"),T("Ce que je fais qui te rassure"),T("Ce que tu aimerais que je fasse plus souvent")] }] },
+ { t: "Défi photo coquin", b: [{ type: 'q', intro: "Chacun choisit jusqu'où il va…", items: [P("Une photo qui me donne envie de te retrouver","Une photo qui te donne envie de me retrouver"),T("Une petite légende ?"),T("Décris-moi avec précision ce que tu voudrais qu'on fasse si on était dans un lit, là, maintenant, tout de suite")] }] },
+ { t: "Nos secrets d'alcôve", b: [{ type: 'q', intro: "Rien que pour nous deux…", items: [T("Le moment avec moi qui t'a le plus donné chaud jusqu'ici"),T("Ce que tu préfères chez moi physiquement"),T("Un endroit où tu aimerais qu'on…"),T("Une envie que tu n'as pas encore osé me dire")] }] },
+ { t: "Notre playlist", b: [{ type: 'q', intro: "On construit notre playlist à deux.", items: [S("La chanson qui te fait penser à nous (titre et artiste)"),T("Pourquoi celle-là ?"),S("La chanson pour nos retrouvailles")] }] },
+ { t: "Plutôt… ou plutôt ?", b: [{ type: 'choices', title: "Plutôt… ou plutôt ?", intro: "Choisis vite, sans réfléchir. Je fais pareil de mon côté.",
+   items: [["Ne plus jamais manger de fromage","Ne plus jamais faire de grasse mat' avec moi"],["Que je chante sous la douche tous les matins","Que je ronfle toutes les nuits"],["Un week-end à Paris","Un week-end au fin fond de la campagne sans réseau"],["Un dîner aux chandelles chic","Une soirée pizza en jogging"],["Une surprise par mois","Une énorme surprise par an"],["Un câlin de 2 heures","Un baiser de 2 minutes"],["Que je te réveille avec des bisous","Que je te réveille avec le petit-déj"],["Une nuit à l'hôtel de luxe","Une nuit sous la tente à la belle étoile"],["Que je te chuchote des mots doux","Que je te chuchote des mots coquins"],["Faire l'amour le matin au réveil","Faire l'amour tard le soir"],["La lumière allumée","À la lueur des bougies"],["Une nuit sans dormir","Une matinée sans sortir du lit"]].map(o => ({ opts: o })) }] },
+ { t: "Nos projets", b: [{ type: 'q', intro: "On se projette, sans retenue.", items: [T("Une activité qu'on n'a jamais faite et qu'on apprendrait ensemble"),T("Un défi sportif ou une aventure à deux"),T("Vivre ensemble : quand, où, comment ?"),D("Dessine-moi la première chose qui te passe par la tête quand tu penses à notre futur"),T("Une tradition qu'on va créer"),T("La première chose qu'on fait à mon retour","La première chose qu'on fait à ton retour")] }] },
+ { t: "Une lettre pour toi", b: [{ type: 'letter', key: 'd16letter' }] },
+ { t: "Un moment marquant", b: [
+   { type: 'q', only: 'awen', items: [P("Un moment marquant de tes trois semaines en Martinique"),T("Raconte-moi")] },
+   { type: 'rank', only: 'awen', title: "Nos traditions", intro: "Classe ces traditions de ta préférée à la moins préférée, avec les flèches. On actera les 5 premières !",
+     items: ["Prendre une photo ensemble au même endroit chaque année pour voir notre évolution","Créer une boîte à souvenirs et y glisser des tickets, des photos et des petits mots de nos aventures","Organiser un week-end surprise chacun notre tour, une fois par an","Écrire chacun une liste de 5 choses à vivre ensemble dans l'année et essayer de toutes les réaliser","Créer une playlist avec les musiques qui nous rappellent nos plus beaux moments","Tester une nouvelle recette d'un pays différent chaque mois et voyager depuis notre cuisine","Faire une photo dans chaque ville ou pays qu'on visite ensemble","Organiser une journée par mois où l'un des deux décide de tout : activité, repas et petites surprises","Chaque fin d'année, regarder toutes nos photos et vidéos pour revivre nos meilleurs souvenirs","Nous écrire une lettre à ouvrir dans 10 ans, pour raconter notre vie d'aujourd'hui, nos rêves et ce que nous aimons chez l'autre"] } ] },
+ { t: "La veille du retour", b: [{ type: 'recap' }, { type: 'skip' }] },
+ { t: "Le jour des retrouvailles", b: [{ type: 'letter', key: 'd19letter' }, { type: 'coupons', items: ["Un massage","Un petit-déj au lit","Tu choisis le film, sans discuter","Une soirée surprise organisée par moi","Un resto de ton choix","Des câlins illimités","Une nuit où c'est toi qui décides de tout","Un massage qui dérape","Un réveil très spécial"] }] }
+];
+const EXTRA = {
+  4: { type: 'wheel', title: 'La roue des défis coquine', intro: "Fais tourner la roue une seule fois : ton défi sera à relever quand on se retrouvera !", items: ["Un massage de 20 minutes, sans rien demander en retour", "Une douche à deux, dès le premier soir", "Un slow dans le salon, lumières éteintes, sur la chanson de ton choix", "Un petit-déj au lit… qui s'éternise", "Une soirée où l'autre a le droit de tout décider", "Un bain moussant à deux, bougies allumées", "Une nuit sans téléphone, rien que nous deux", "Les yeux bandés, l'autre mène la danse"] },
+  5: { type: 'map' },
+  6: { type: 'hangman' },
+  7: { type: 'scratch' },
+  8: { type: 'q', title: 'La phrase à deux', intro: "Chacun écrit la suite sans voir celle de l'autre.", items: [T("Le 7 décembre, à la gare, on…")] },
+  9: { type: 'gauge', items: ["À quel point tu as envie de moi en ce moment", "À quel point je te manque", "À quel point tu es impatiente qu'on se retrouve", "À quel point tu penses à moi le soir avant de dormir"] },
+  10: { type: 'puzzle' },
+  12: { type: 'pict', words: ["baiser", "massage", "bain moussant", "lingerie", "bougie", "fraise", "douche", "oreiller", "nuit à l'hôtel", "câlin", "menottes", "plume"], pick: { kevin: 1, awen: 9 } },
+  13: { type: 'emoji' },
+  14: { type: 'memory' },
+  17: { type: 'catch' },
+  18: { type: 'kisses' }
+};
+for (const d in EXTRA) DAYS[d - 1].b.push(EXTRA[d]);
+const NAMES = { kevin: 'Kevin', awen: 'Awen' };
+let me = 'awen', other = 'kevin', isOwner = false;
+const SB = 'https://fxerdmyzkvrmhcoabjqp.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ4ZXJkbXl6a3ZybWhjb2FianFwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwOTE2MTAsImV4cCI6MjExMDY2NzYxMH0.fP-qzWhzYlSVgzfa6sMZDdeOdlYnq70YB7Ry3l2qVLE';
+let TOKEN = new URLSearchParams(location.search).get('k') || '';
+try { if (TOKEN) localStorage.setItem('pc_k', TOKEN); else TOKEN = localStorage.getItem('pc_k') || ''; } catch { }
+const R = {}; // documents de la collection "r"
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const img = s => typeof s === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s) ? `<img src="${s}" alt="">` : '';
+const key = (n, i, who) => `d${n}b${i}_${who}`;
+const get = k => R[k] || null;
+const qt = (it) => (me === 'kevin' && it.qk) ? it.qk : it.q;
+const ot = s => s.replaceAll('{o}', NAMES[other]);
+
+function partsIn(tz, d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('fr-FR', { timeZone: tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(d).map(x => [x.type, x.value]));
+  return p;
+}
+function mqDayIndex() { // jour du séjour selon l'heure de Martinique : 1 = 19 nov
+  const p = partsIn('America/Martinique');
+  const t = Date.UTC(+p.year, +p.month - 1, +p.day);
+  return Math.round((t - Date.UTC(2026, 10, 18)) / 864e5);
+}
+const dateOf = n => new Date(Date.UTC(2026, 10, 18 + n)).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const unlocked = n => n <= mqDayIndex() || n === 19;
+
+function tick() {
+  const today = mqDayIndex();
+  const left = Math.max(0, 19 - today);
+  $('#dodo').textContent = left;
+  $('#dodoLbl').textContent = left === 0 ? "c'est aujourd'hui !" : left === 1 ? 'dernier dodo avant de se retrouver' : 'dodos avant de se retrouver';
+  const pm = partsIn('America/Martinique'), pb = partsIn('Europe/Paris');
+  $('#cMq').textContent = `${pm.hour}:${pm.minute}`; $('#cBx').textContent = `${pb.hour}:${pb.minute}`;
+  const start = Date.UTC(2026, 10, 19, 4), end = Date.UTC(2026, 11, 7, 4);
+  const prog = Math.min(1, Math.max(0, (Date.now() - start) / (end - start)));
+  const arc = $('#arc'), L = arc.getTotalLength(), at = L * prog;
+  const p1 = arc.getPointAtLength(at), p2 = arc.getPointAtLength(Math.min(L, at + 1));
+  const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI;
+  $('#plane').setAttribute('transform', `translate(${p1.x} ${p1.y}) rotate(${prog >= 1 ? 20 : ang}) scale(1.7)`);
+  const done = $('#done'); done.style.strokeDasharray = `${at} ${L}`;
+}
+
+// --- état de chaque bloc ---
+const answerable = blk => !['note','letter','recap','skip'].includes(blk.type);
+function blockState(n, i, blk) {
+  if (!answerable(blk)) return null;
+  if (blk.only && blk.only !== me) return { mine: true, theirs: !!get(key(n, i, other)) };
+  if (blk.type === 'coupons') return null;
+  if (blk.type === 'vocal') return { mine: !!get('vocal_' + me), theirs: !!get('vocal_' + other) };
+  return { mine: !!get(key(n, i, me)), theirs: !!get(key(n, i, other)) };
+}
+function dayState(n) {
+  const sts = DAYS[n - 1].b.map((b, i) => blockState(n, i, b)).filter(Boolean);
+  const letterNew = DAYS[n - 1].b.some(b => b.type === 'letter' && me === 'awen' && get(b.key));
+  if (!sts.length) { const read = !!get(key(n, 9, 'awen')); return { todo: !isOwner && !read, news: false, both: read, letterNew }; }
+  return { todo: sts.some(s => !s.mine), news: sts.some(s => !s.mine && s.theirs), both: sts.length > 0 && sts.every(s => s.mine && s.theirs), letterNew };
+}
+
+function renderGrid() {
+  const today = mqDayIndex();
+  $('#grid').innerHTML = DAYS.map((d, k) => {
+    const n = k + 1, open = unlocked(n), see = open || isOwner;
+    const st = see ? dayState(n) : {};
+    const cls = ['cell', !see && 'locked', n === today && 'today', !open && isOwner && 'preview', see && st.both && 'done'].filter(Boolean).join(' ');
+    const mark = see && st.both ? '<svg class="heart" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>' : see && (st.news || (open && st.todo)) ? '<span class="dot"></span>' : '';
+    return `<button class="${cls}" data-n="${n}" ${see ? '' : 'disabled aria-disabled="true"'} aria-label="Jour ${n}, ${dateOf(n)}${see ? ', ' + esc(d.t) : ', pas encore ouvert'}">
+      ${mark}<span class="n">${n}</span><span>${see ? `<span class="t">${esc(d.t)}</span>` : ''}<span class="d" style="display:block">${dateOf(n)}</span></span></button>`;
+  }).join('');
+  const waiting = DAYS.map((_, k) => k + 1).filter(n => unlocked(n) && dayState(n).news);
+  const nb = $('#news');
+  if (waiting.length) { nb.classList.add('on'); nb.dataset.n = waiting[0]; nb.textContent = `${NAMES[other]} a répondu à la case ${waiting[0]}. À toi de jouer pour découvrir sa réponse !`; }
+  else nb.classList.remove('on');
+}
+
+// --- rendu des blocs ---
+function whoLbl(w) { return w === me ? 'Toi' : NAMES[w]; }
+function renderQ(n, i, blk) {
+  const mineDoc = get(key(n, i, me)), theirDoc = get(key(n, i, other));
+  const editing = editState[`${n}_${i}`];
+  const head = (blk.title ? `<h3>${esc(blk.title)}</h3>` : '') + (blk.intro ? `<p class="intro">${esc(blk.intro)}</p>` : '');
+  if (blk.only && blk.only !== me) {
+    return head + (theirDoc ? blk.items.map((it, j) => `<div class="solo"><label class="q">${esc(it.q)}</label><div class="duo" style="grid-template-columns:1fr"><div>${isPic(it.kind) ? img(theirDoc.a?.[j]) : esc(theirDoc.a?.[j])}</div></div></div>`).join('') : `<div class="wait">${NAMES[other]} n'a pas encore répondu.</div>`);
+  }
+  if (!mineDoc || editing) {
+    return head + `<form data-form="q" data-n="${n}" data-i="${i}">` + blk.items.map((it, j) => {
+      const v = mineDoc?.a?.[j] ?? '';
+      if (it.kind === 'draw') return `<label class="q">${esc(qt(it))}</label><div class="draw"><canvas id="cv${n}_${i}_${j}" width="800" height="600" data-cv="${n}_${i}_${j}" data-init="${img(v) ? 'old' : ''}"></canvas><div class="tools">${DCOLS.map(c => `<button type="button" class="sw ${dstate.color === c && !dstate.erase ? 'sel' : ''}" style="background:${c}" data-dcol="${c}" aria-label="Couleur"></button>`).join('')}<button type="button" class="tl ${dstate.size === 5 ? 'sel' : ''}" data-dsize="5">Fin</button><button type="button" class="tl ${dstate.size === 14 ? 'sel' : ''}" data-dsize="14">Épais</button><button type="button" class="tl ${dstate.erase ? 'sel' : ''}" data-derase="1">Gomme</button><button type="button" class="tl" data-dclear="${n}_${i}_${j}">Recommencer</button></div></div>`;
+      if (it.kind === 'photo') return `<label class="q" for="f${n}_${i}_${j}">${esc(qt(it))}${it.optional ? ' (facultatif)' : ''}</label><input class="file" type="file" accept="image/*" id="f${n}_${i}_${j}" data-j="${j}">${img(v) ? `<img class="pv" id="pv${n}_${i}_${j}" src="${v}" alt="">` : `<img class="pv" id="pv${n}_${i}_${j}" hidden alt="">`}`;
+      return `<label class="q" for="t${n}_${i}_${j}">${esc(qt(it))}</label><textarea id="t${n}_${i}_${j}" rows="${blk.only ? 8 : 2}" data-j="${j}">${esc(v)}</textarea>`;
+    }).join('') + `<button class="btn" type="submit">${mineDoc ? 'Enregistrer' : 'Envoyer ma réponse'}</button><div class="err" hidden></div></form>`
+      + (theirDoc && !mineDoc ? `<div class="wait">${NAMES[other]} a déjà répondu. Réponds pour découvrir ses réponses.</div>` : '');
+  }
+  const out = blk.items.map((it, j) => {
+    const cell = (doc, w) => `<div><span class="who">${whoLbl(w)}</span>${isPic(it.kind) ? (img(doc?.a?.[j]) || '<em>pas de photo</em>') : esc(doc?.a?.[j] || '—')}</div>`;
+    return `<label class="q">${esc(qt(it))}</label><div class="duo">${cell(mineDoc, me)}${theirDoc ? cell(theirDoc, other) : `<div><span class="who">${NAMES[other]}</span><em>en attente…</em></div>`}</div>`;
+  }).join('');
+  return head + out + (theirDoc ? '' : `<div class="wait">Ta réponse est envoyée. Tu découvriras celle de ${NAMES[other]} dès qu'il${other === 'awen' ? ' ou elle' : ''} aura répondu.</div>`)
+    + `<button class="btn ghost" data-edit="${n}_${i}">Modifier ma réponse</button>`;
+}
+
+function renderChoices(n, i, blk, isVote) {
+  const mineDoc = get(key(n, i, me)), theirDoc = get(key(n, i, other));
+  const head = `<h3>${esc(blk.title || DAYS[n - 1].t)}</h3>` + (blk.intro ? `<p class="intro">${esc(blk.intro)}</p>` : '');
+  const items = isVote ? blk.items.map(q => ({ q, opts: ['Moi', NAMES[other]] })) : blk.items;
+  // pour le vote on stocke la personne choisie : 'kevin' ou 'awen'
+  const toVal = j => isVote ? (j === 0 ? me : other) : j;
+  if (!mineDoc || editState[`${n}_${i}`]) {
+    const cur = draft[`${n}_${i}`] ||= (mineDoc?.a ? [...mineDoc.a] : []);
+    return head + `<div class="pairs">` + items.map((it, k) => `<div class="pair">${it.q ? `<div class="qq">${esc(it.q)}</div>` : ''}${it.opts.map((o, j) => `<button class="opt ${cur[k] === toVal(j) ? 'sel' : ''}" data-pick="${n}_${i}_${k}" data-v="${toVal(j)}">${esc(o)}</button>`).join('')}</div>`).join('') + `</div>`
+      + `<button class="btn" data-sendc="${n}_${i}" ${cur.filter(v => v !== undefined && v !== null).length < items.length ? 'disabled' : ''}>Envoyer mes choix</button><div class="err" hidden></div>`
+      + (theirDoc && !mineDoc ? `<div class="wait">${NAMES[other]} a déjà choisi. À toi pour découvrir !</div>` : '');
+  }
+  const lbl = (it, v) => isVote ? whoLbl(v) : it.opts[v];
+  let same = 0;
+  const rows = items.map((it, k) => {
+    const a = mineDoc.a[k], b = theirDoc?.a?.[k];
+    const ok = theirDoc && a === b; if (ok) same++;
+    return `${it.q ? `<label class="q">${esc(it.q)}</label>` : `<label class="q">${esc(it.opts.join(' ou '))}</label>`}<div class="duo tight"><div><span class="who">Toi</span>${esc(lbl(it, a))}</div><div><span class="who">${NAMES[other]}</span>${theirDoc ? esc(lbl(it, b)) : '<em>en attente…</em>'}</div></div>${theirDoc ? `<div class="${ok ? 'match' : 'miss'}">${ok ? 'pareil !' : 'pas pareil'}</div>` : ''}`;
+  }).join('');
+  const score = theirDoc ? `<div class="score">${Math.round(same / items.length * 100)} %</div><p class="intro">${isVote ? "d'accord sur qui est qui" : 'de choix en commun'}</p>` : `<div class="wait">Tes choix sont envoyés. Résultat dès que ${NAMES[other]} aura répondu.</div>`;
+  return head + score + rows + `<button class="btn ghost" data-edit="${n}_${i}">Modifier mes choix</button>`;
+}
+
+function renderTruths(n, i, blk) {
+  const mine = get(key(n, i, me)), theirs = get(key(n, i, other));
+  const myGuess = get(key(n, i, 'g' + me)), theirGuess = get(key(n, i, 'g' + other));
+  let h = `<h3>Deux vérités, un mensonge</h3><p class="intro">${esc(blk?.intro || "Écris trois choses sur toi : deux vraies, une fausse. Coche le mensonge. Ensuite, chacun essaie de démasquer l'autre.")}</p>`;
+  if (!mine || editState[`${n}_${i}`]) {
+    h += `<form data-form="truths" data-n="${n}" data-i="${i}">` + [0,1,2].map(j => `<label class="q" for="tr${j}">Affirmation ${j + 1}</label><textarea id="tr${j}" rows="2">${esc(mine?.a?.s?.[j] || '')}</textarea><label style="display:flex;gap:8px;align-items:center;margin-top:6px;min-height:44px"><input type="radio" name="lie" value="${j}" ${mine?.a?.lie === j ? 'checked' : ''}> C'est le mensonge</label>`).join('') + `<button class="btn" type="submit">Envoyer</button><div class="err" hidden></div></form>`;
+  } else {
+    h += `<label class="q">Tes trois affirmations</label><ol class="list">${mine.a.s.map((s, j) => `<li>${esc(s)}${j === mine.a.lie ? ' <span class="miss">(ton mensonge)</span>' : ''}</li>`).join('')}</ol>`;
+    h += theirGuess ? `<div class="wait">${NAMES[other]} a parié sur la n°${theirGuess.a + 1} : ${theirGuess.a === mine.a.lie ? 'bien vu, démasqué !' : 'raté, tu l\'as bien eu·e !'}</div>` : `<div class="wait">${NAMES[other]} n'a pas encore deviné.</div>`;
+  }
+  h += `<label class="q" style="margin-top:22px">Le mensonge de ${NAMES[other]}</label>`;
+  if (!theirs) h += `<div class="wait">${NAMES[other]} n'a pas encore écrit ses affirmations.</div>`;
+  else if (!myGuess) h += `<div class="pairs">${theirs.a.s.map((s, j) => `<button class="opt" data-guess="${n}_${i}_${j}" style="text-align:left">${esc(s)}</button>`).join('')}</div><p class="intro">Touche celle que tu crois fausse.</p>`;
+  else h += `<ol class="list">${theirs.a.s.map((s, j) => `<li>${esc(s)}${j === theirs.a.lie ? ' <span class="match">(le mensonge)</span>' : ''}${j === myGuess.a && j !== theirs.a.lie ? ' <span class="miss">(ton pari)</span>' : ''}</li>`).join('')}</ol><div class="${myGuess.a === theirs.a.lie ? 'match' : 'miss'}">${myGuess.a === theirs.a.lie ? 'Tu l\'as démasqué·e !' : 'Raté, bien joué à ' + NAMES[other] + ' !'}</div>`;
+  return h;
+}
+
+function renderQuiz(n, i, blk) {
+  const mine = get(key(n, i, me)), theirs = get(key(n, i, other));
+  let h = `<h3>Tu me connais maintenant ?</h3><p class="intro">${esc(ot(blk.intro))}</p>`;
+  if (!mine || editState[`${n}_${i}`]) {
+    return h + `<form data-form="q" data-n="${n}" data-i="${i}">` + blk.items.map((it, j) => `<label class="q" for="z${j}">${esc(ot(it.q))}</label><input type="text" id="z${j}" data-j="${j}" value="${esc(mine?.a?.[j] || '')}">`).join('') + `<button class="btn" type="submit">Voir si j'ai bon</button><div class="err" hidden></div></form>`;
+  }
+  const real = (w, ref, j) => get(key(ref[0], ref[1], w))?.a?.[ref[2]];
+  h += blk.items.map((it, j) => `<label class="q">${esc(ot(it.q))}</label><div class="duo"><div><span class="who">Ta réponse</span>${esc(mine.a[j] || '—')}</div><div><span class="who">Ce qu'a dit ${NAMES[other]}</span>${esc(real(other, it.ref) || 'pas encore répondu')}</div></div>`).join('');
+  h += `<label class="q" style="margin-top:22px">Et ${NAMES[other]}, que sait-il${other === 'awen' ? ' ou elle' : ''} de toi ?</label>`;
+  h += theirs ? blk.items.map((it, j) => `<div class="duo"><div><span class="who">${NAMES[other]} pense</span>${esc(theirs.a[j] || '—')}</div><div><span class="who">Ta vraie réponse</span>${esc(real(me, it.ref) || '—')}</div></div>`).join('') : `<div class="wait">${NAMES[other]} n'a pas encore joué.</div>`;
+  return h;
+}
+
+function renderEnvies(n, i, blk) {
+  const mine = get(key(n, i, me)), theirs = get(key(n, i, other));
+  let h = `<h3>Le jeu des envies</h3><p class="intro">${esc(blk.intro)}</p>`;
+  const L = { o: 'Oui', p: 'Peut-être', n: 'Non' };
+  if (!mine || editState[`${n}_${i}`]) {
+    const cur = draft[`${n}_${i}`] ||= (mine?.a ? [...mine.a] : []);
+    h += `<div class="pairs">` + blk.items.map((it, k) => `<div class="pair" style="grid-template-columns:repeat(3,1fr)"><div class="qq">${esc(it)}</div>${['o','p','n'].map(v => `<button class="opt ${cur[k] === v ? 'sel' : ''}" data-pick="${n}_${i}_${k}" data-v="${v}">${L[v]}</button>`).join('')}</div>`).join('') + `</div>`;
+    return h + `<button class="btn" data-sendc="${n}_${i}" ${cur.filter(Boolean).length < blk.items.length ? 'disabled' : ''}>Envoyer mes envies</button><div class="err" hidden></div>`
+      + (theirs && !mine ? `<div class="wait">${NAMES[other]} a déjà répondu. À toi pour découvrir vos envies communes !</div>` : '');
+  }
+  if (!theirs) return h + `<div class="wait">Tes envies sont envoyées. Vos envies communes apparaîtront dès que ${NAMES[other]} aura répondu.</div><button class="btn ghost" data-edit="${n}_${i}">Modifier mes réponses</button>`;
+  const yes = [], maybe = [];
+  blk.items.forEach((it, k) => { const a = mine.a[k], b = theirs.a[k]; if (a === 'o' && b === 'o') yes.push(it); else if (a !== 'n' && b !== 'n') maybe.push(it); });
+  h += `<div class="score">${yes.length}</div><p class="intro">envie${yes.length > 1 ? 's' : ''} partagée${yes.length > 1 ? 's' : ''} à 100 %</p>`;
+  h += yes.length ? `<ul class="list">${yes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  h += `<label class="q" style="margin-top:18px">À en discuter…</label>` + (maybe.length ? `<ul class="list">${maybe.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="intro">Rien ici.</p>');
+  return h + `<button class="btn ghost" data-edit="${n}_${i}">Modifier mes réponses</button>`;
+}
+
+const DCOLS = ['#3a1430', '#ff5a4e', '#12a4a0', '#f7b32b', '#7b4bd6', '#ff8fb1'];
+const dstate = { color: '#3a1430', size: 5, erase: false };
+function initCanvases(prevDocs) {
+  document.querySelectorAll('canvas[data-cv]').forEach(cv => {
+    const id = cv.dataset.cv, g = cv.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+    const [n, i, j] = id.split('_').map(Number);
+    const src = photos[id] || get(key(n, i, me))?.a?.[j];
+    if (src && img(src)) { const im = new Image(); im.onload = () => g.drawImage(im, 0, 0, cv.width, cv.height); im.src = src; }
+    let drawing = false, last = null;
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.addEventListener('pointerdown', e => { drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); dot(last); });
+    cv.addEventListener('pointermove', e => { if (!drawing) return; const p = pt(e); line(last, p); last = p; });
+    const end = () => { if (!drawing) return; drawing = false; photos[id] = cv.toDataURL('image/jpeg', .85); };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    function style() { g.strokeStyle = g.fillStyle = dstate.erase ? '#fff' : dstate.color; g.lineWidth = dstate.erase ? 28 : dstate.size; g.lineCap = g.lineJoin = 'round'; }
+    function dot(p) { style(); g.beginPath(); g.arc(p[0], p[1], g.lineWidth / 2, 0, Math.PI * 2); g.fill(); }
+    function line(a, b) { style(); g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+  });
+}
+let pendingSurprise = null, autoShown = false;
+const GIFT = '<svg class="gift" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="4" fill="#ff5a4e"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#4a1d3a"/><rect x="28" y="18" width="8" height="40" fill="#12a4a0"/><path d="M32 18c-6-12-20-10-14 0zM32 18c6-12 20-10 14 0z" fill="#12a4a0"/></svg>';
+function surpriseReady(n, i) { return !!(get(key(n, i, 'kevin')) && get(key(n, i, 'awen'))); }
+function renderSurprise(n, i, blk) {
+  const s = get(blk.surprise);
+  if (isOwner) return `<div class="block" style="border:2px dashed var(--coral);margin-top:22px"><h3>Ta surprise pour Awen</h3><p class="intro">Elle la découvrira dès que vous aurez envoyé vos deux photos. Avant ça, elle voit seulement qu'une surprise l'attend.</p><label class="q" for="sfile">Le fichier (PDF ou image, 4 Mo max)</label><input class="file" type="file" id="sfile" accept="application/pdf,image/*" data-surprise="${blk.surprise}">${s ? `<p class="match">Fichier enregistré : ${esc(s.name)}</p>` : ''}<label class="q" for="smsg">Le petit mot qui l'accompagne</label><textarea id="smsg" rows="3">${esc(s?.msg ?? "Le week-end du 18 décembre, je t'emmène à PortAventura. Rien que nous deux.")}</textarea><button class="btn" data-ssave="${blk.surprise}">Enregistrer la surprise</button><div class="err" id="serr" hidden></div><p class="intro" id="sok"></p></div>`;
+  if (!s) return '';
+  if (!surpriseReady(n, i)) return `<div class="wait" style="margin-top:22px">Une surprise t'attend ici… elle s'ouvrira quand on aura envoyé nos deux photos.</div>`;
+  return `<button class="btn" data-surp="${blk.surprise}" style="width:100%;margin-top:22px">Ouvre ta surprise</button>`;
+}
+async function openSurprise() {
+  const m = $('#modal'), b = $('#mbox');
+  b.innerHTML = `${GIFT}<h2>Une surprise pour toi…</h2><p class="intro">Ouverture…</p>`; m.classList.add('on');
+  try {
+    const s = await rpc('pc_surprise', { t: TOKEN });
+    if (!s || typeof s.data !== 'string' || !/^data:(application\/pdf|image\/(jpeg|png|webp|heic|gif));base64,/.test(s.data)) throw new Error('vide');
+    const url = URL.createObjectURL(await (await fetch(s.data)).blob());
+    const isImg = s.data.startsWith('data:image/');
+    b.innerHTML = `${GIFT}<h2>Surprise !</h2>${s.msg ? `<div class="note" style="margin-top:10px">${esc(s.msg)}<span class="sig">Kevin</span></div>` : ''}${isImg ? `<img src="${url}" alt="Ta surprise">` : `<iframe src="${url}" title="Tes billets"></iframe>`}<a class="btn" href="${url}" target="_blank" rel="noopener" download="${esc(s.name || 'surprise')}">Ouvrir ${isImg ? "l'image" : 'les billets'}</a> <button class="btn ghost" id="mclose">Fermer</button>`;
+    try { localStorage.setItem('pc_surprise_seen', '1'); } catch { }
+  } catch (e) {
+    b.innerHTML = `${GIFT}<h2>Pas encore…</h2><p class="intro">La surprise s'ouvrira quand on aura envoyé nos deux photos.</p><button class="btn ghost" id="mclose">Fermer</button>`;
+  }
+}
+function autoSurprise() {
+  if (isOwner || autoShown || !openDay) return;
+  const d = DAYS[openDay - 1];
+  d.b.forEach((blk, i) => {
+    if (!blk.surprise || autoShown || !get(blk.surprise) || !surpriseReady(openDay, i)) return;
+    let seen = false; try { seen = localStorage.getItem('pc_surprise_seen') === '1'; } catch { }
+    if (!seen) { autoShown = true; openSurprise(); }
+  });
+}
+let POST = [], busyGame = false, pzPending = null;
+const GS = {};
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const two = (n, i) => ({ mine: get(key(n, i, me)), theirs: get(key(n, i, other)), myG: get(key(n, i, 'g' + me)), theirG: get(key(n, i, 'g' + other)) });
+const sub = s => `<div class="sub"><h3>${s}</h3></div>`;
+function squareImg(file, size) {
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = size; const m = Math.min(im.width, im.height); c.getContext('2d').drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, size, size); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .78)); }; im.onerror = rej; im.src = u; });
+}
+function scratchDone(id) { try { return isOwner || localStorage.getItem('pc_sc_' + id) === '1'; } catch { return false; } }
+function scratchHTML(id, inner, label) { return `<div class="scr" data-scr="${id}" data-lbl="${esc(label || 'Gratte ici')}"><div class="scr-in">${inner}</div><canvas></canvas></div>`; }
+function initScratch() {
+  document.querySelectorAll('.scr[data-scr]').forEach(el => {
+    const id = el.dataset.scr, cv = el.querySelector('canvas'); if (!cv) return;
+    if (scratchDone(id)) { cv.remove(); return; }
+    const r = el.getBoundingClientRect(); cv.width = Math.max(1, r.width); cv.height = Math.max(1, r.height);
+    const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 0, cv.width, cv.height); gr.addColorStop(0, '#e9c46a'); gr.addColorStop(.5, '#f7e3a1'); gr.addColorStop(1, '#d4a24c');
+    g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = '#7a5a1c'; g.font = '700 18px Nunito, sans-serif'; g.textAlign = 'center'; g.fillText(el.dataset.lbl + ' (gratte !)', cv.width / 2, cv.height / 2 + 6);
+    g.globalCompositeOperation = 'destination-out'; let down = false, moves = 0;
+    const er = e => { const b = cv.getBoundingClientRect(); g.beginPath(); g.arc(e.clientX - b.left, e.clientY - b.top, 22, 0, 7); g.fill(); if (++moves % 12 === 0) check(); };
+    const check = () => { const d = g.getImageData(0, 0, cv.width, cv.height).data; let c = 0, t = 0; for (let k = 3; k < d.length; k += 64) { t++; if (d[k] === 0) c++; } if (c / t > .5) { cv.style.opacity = 0; try { localStorage.setItem('pc_sc_' + id, '1'); } catch { } setTimeout(() => { cv.remove(); if (id.startsWith('cp')) renderDay(); }, 600); } };
+    cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); er(e); });
+    cv.addEventListener('pointermove', e => { if (down) er(e); });
+    cv.addEventListener('pointerup', () => { down = false; check(); });
+  });
+}
+function guessUI(n, i, answer, tries, ph) {
+  const ok = tries.some(x => norm(x) && (norm(x) === norm(answer) || norm(x).includes(norm(answer)) || norm(answer).includes(norm(x)) && norm(x).length > 3));
+  if (ok) return `<p class="match">Trouvé ! C'était « ${esc(answer)} » (${tries.length} essai${tries.length > 1 ? 's' : ''})</p>`;
+  if (tries.length >= 3) return `<p class="miss">Raté… c'était « ${esc(answer)} »</p>`;
+  return (tries.length ? `<p class="miss">Pas ça… (${esc(tries.join(', '))}) Encore ${3 - tries.length} essai${3 - tries.length > 1 ? 's' : ''}</p>` : '') + `<input type="text" id="gu${n}_${i}" placeholder="${esc(ph)}"><button class="btn" data-g="guess" data-k="${n}_${i}">Proposer</button>`;
+}
+const GAMES = {
+  wheel(n, i, blk) {
+    const { mine, theirs } = two(n, i), N = blk.items.length, seg = 360 / N, cols = ['#ff5a4e', '#4a1d3a', '#12a4a0', '#f7b32b', '#7b4bd6', '#ff8fb1', '#e76f51', '#2a9d8f'];
+    let h = sub(esc(blk.title)) + `<p class="intro">${esc(blk.intro)}</p>`;
+    if (!mine) {
+      const P2 = a => [Math.sin(a * Math.PI / 180) * 95, -Math.cos(a * Math.PI / 180) * 95].map(v => v.toFixed(1)).join(' ');
+      const segs = blk.items.map((_, k) => { const a0 = k * seg, a1 = a0 + seg, m = a0 + seg / 2; return `<path d="M0 0 L${P2(a0)} A95 95 0 0 1 ${P2(a1)} Z" fill="${cols[k % cols.length]}"/><text x="${(Math.sin(m * Math.PI / 180) * 62).toFixed(1)}" y="${(-Math.cos(m * Math.PI / 180) * 62 + 7).toFixed(1)}" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">${k + 1}</text>`; }).join('');
+      return h + `<div class="wheel"><svg id="wh${n}_${i}" viewBox="-100 -100 200 200"><circle r="98" fill="#fff"/>${segs}<circle r="12" fill="#fff"/></svg><div class="pin"></div></div><button class="btn" data-g="spin" data-k="${n}_${i}" style="display:flex;margin:10px auto 0">Faire tourner la roue</button>`;
+    }
+    const d = blk.items[mine.a.idx];
+    h += `<div class="wait">Ton défi : ${esc(d)}</div>`;
+    if (!mine.a.ok || editState[`w${n}_${i}`]) return h + `<label class="q" for="wt${n}_${i}">Un petit mot ? (facultatif)</label><textarea id="wt${n}_${i}" rows="3">${esc(mine.a.txt || '')}</textarea><button class="btn" data-g="wsave" data-k="${n}_${i}">Promis !</button>`;
+    h += `<div class="duo"><div><span class="who">Ton défi</span>${esc(d)}${mine.a.txt ? `<br><em>${esc(mine.a.txt)}</em>` : ''}</div><div><span class="who">Le défi de ${NAMES[other]}</span>${theirs?.a?.ok ? esc(blk.items[theirs.a.idx]) + (theirs.a.txt ? `<br><em>${esc(theirs.a.txt)}</em>` : '') : '<em>en attente…</em>'}</div></div><p class="intro" style="margin-top:10px">Promis, on les relève à partir du 7 décembre !</p>`;
+    return h;
+  },
+  map(n, i) {
+    const { mine, theirs } = two(n, i), k = `${n}_${i}`;
+    GS[k] ||= { pins: mine?.a ? [...mine.a] : [] };
+    const edit = !mine || editState['m' + k];
+    POST.push(() => drawMap(k, edit));
+    let h = sub('La carte de nos rêves') + `<p class="intro">${edit ? 'Zoome avec deux doigts (ou les boutons + et −), puis touche la carte pour poser 3 épingles sur les endroits où tu veux aller avec moi. Tu peux déplacer une épingle en la faisant glisser, puis donne un nom à chacune.' : (theirs ? 'Tes épingles en rouge, celles de ' + NAMES[other] + ' en bleu.' : 'Tes épingles sont posées. Celles de ' + NAMES[other] + ' apparaîtront quand il' + (other === 'awen' ? ' ou elle' : '') + ' aura joué.')}</p><div class="map" id="map${k}"><p class="intro">Chargement de la carte…</p></div>`;
+    if (edit) return h + GS[k].pins.map((p, j) => `<label class="q" for="pn${k}_${j}">Épingle ${j + 1}</label><input type="text" id="pn${k}_${j}" value="${esc(p.name || '')}" placeholder="C'est où ?">`).join('') + (GS[k].pins.length ? `<button class="btn ghost" data-g="mapclear" data-k="${k}">Recommencer</button> ` : '') + `<button class="btn" data-g="mapsave" data-k="${k}" ${GS[k].pins.length < 3 ? 'disabled' : ''}>Envoyer mes épingles</button>`;
+    return h + `<div class="duo"><div><span class="who">Toi</span>${mine.a.map(p => esc(p.name)).join('<br>')}</div><div><span class="who">${NAMES[other]}</span>${theirs ? theirs.a.map(p => esc(p.name)).join('<br>') : '<em>en attente…</em>'}</div></div><button class="btn ghost" data-g="mapedit" data-k="${k}">Modifier</button>`;
+  },
+  hangman(n, i) {
+    const { mine, theirs, myG, theirG } = two(n, i), k = `${n}_${i}`;
+    let h = sub('Le mot mystère') + `<p class="intro">Choisis une phrase secrète pour ${NAMES[other]}, et essaie de deviner la sienne lettre par lettre. 7 erreurs maximum !</p>`;
+    if (!mine || editState['h' + k]) h += `<label class="q" for="hp${k}">Ta phrase mystère pour ${NAMES[other]}</label><input type="text" id="hp${k}" value="${esc(mine?.a || '')}" placeholder="ex. je t'aime petit cœur"><button class="btn" data-g="hset" data-k="${k}">Enregistrer</button>`;
+    else h += `<p>Ta phrase : <b>${esc(mine.a)}</b></p>` + (theirG ? `<p class="${theirG.a.ok ? 'match' : 'miss'}">${NAMES[other]} ${theirG.a.ok ? `l'a trouvée avec ${theirG.a.err} erreur${theirG.a.err > 1 ? 's' : ''}` : "ne l'a pas trouvée"}</p>` : `<p class="intro">${NAMES[other]} n'a pas encore joué.</p>`);
+    h += `<label class="q" style="margin-top:18px">La phrase de ${NAMES[other]}</label>`;
+    if (!theirs) return h + `<div class="wait">${NAMES[other]} n'a pas encore choisi sa phrase.</div>`;
+    const phrase = theirs.a, letters = new Set(norm(phrase).replace(/[^a-z]/g, ''));
+    if (myG) return h + `<div class="hm">${esc(phrase)}</div><p class="${myG.a.ok ? 'match' : 'miss'}">${myG.a.ok ? `Trouvé avec ${myG.a.err} erreur${myG.a.err > 1 ? 's' : ''} !` : 'Perdu… mais maintenant tu sais !'}</p>`;
+    const st = GS['h' + k] ||= { g: [] };
+    const err = st.g.filter(c => !letters.has(c)).length;
+    const masked = [...phrase].map(c => { const b = norm(c); return /^[a-z]$/.test(b) && !st.g.includes(b) ? '_' : c; }).join('');
+    return h + `<div class="hm">${esc(masked)}</div><p style="text-align:center;color:var(--coral);font-size:22px">${'♥'.repeat(7 - err)}<span style="opacity:.25">${'♥'.repeat(err)}</span></p><div class="keys">${'abcdefghijklmnopqrstuvwxyz'.split('').map(c => `<button data-g="hl" data-k="${k}" data-l="${c}" ${st.g.includes(c) ? 'disabled' : ''}>${c.toUpperCase()}</button>`).join('')}</div>`;
+  },
+  scratch(n, i) {
+    const { mine, theirs } = two(n, i), k = `${n}_${i}`;
+    POST.push(initScratch);
+    let h = sub('Le cœur à gratter') + `<p class="intro">Écris un message tendre que ${NAMES[other]} découvrira en grattant l'écran. Et gratte le sien !</p>`;
+    if (!mine || editState['s' + k]) h += `<label class="q" for="sm${k}">Ton message caché pour ${NAMES[other]}</label><textarea id="sm${k}" rows="4">${esc(mine?.a || '')}</textarea><button class="btn" data-g="smset" data-k="${k}">Cacher mon message</button>`;
+    else h += `<p class="intro">Ton message est caché, ${NAMES[other]} n'a plus qu'à gratter. <button class="btn ghost" style="margin:0 0 0 6px;padding:6px 12px;min-height:0" data-g="smedit" data-k="${k}">Modifier</button></p>`;
+    h += `<label class="q" style="margin-top:18px">Le message de ${NAMES[other]}</label>`;
+    return h + (theirs ? scratchHTML('m' + k + me, `<div class="note">${esc(theirs.a)}</div>`, 'Un message pour toi') : `<div class="wait">${NAMES[other]} n'a pas encore caché son message.</div>`);
+  },
+  gauge(n, i, blk) {
+    const { mine, theirs } = two(n, i), k = `${n}_${i}`;
+    let h = sub('La jauge') + `<p class="intro">Place chaque curseur entre 0 et 100, honnêtement…</p>`;
+    if (!mine || editState['g' + k]) return h + blk.items.map((q, j) => { const v = mine?.a?.[j] ?? 50; return `<label class="q" for="ga${k}_${j}">${esc(q)} : <span id="gv${k}_${j}">${v}</span></label><input type="range" min="0" max="100" value="${v}" id="ga${k}_${j}" oninput="document.getElementById('gv${k}_${j}').textContent=this.value">`; }).join('') + `<button class="btn" data-g="gsave" data-k="${k}">Envoyer</button>`;
+    return h + blk.items.map((q, j) => `<label class="q">${esc(q)}</label><div class="bar"><i style="width:${mine.a[j]}%"></i></div><span class="miss">Toi : ${mine.a[j]}</span>${theirs ? `<div class="bar o"><i style="width:${theirs.a[j]}%"></i></div><span class="miss">${NAMES[other]} : ${theirs.a[j]}</span>` : ''}`).join('') + (theirs ? '' : `<div class="wait">Les jauges de ${NAMES[other]} apparaîtront dès qu'il${other === 'awen' ? ' ou elle' : ''} aura répondu.</div>`) + `<button class="btn ghost" data-g="gedit" data-k="${k}">Modifier</button>`;
+  },
+  puzzle(n, i) {
+    const { mine, theirs, myG, theirG } = two(n, i), k = `${n}_${i}`;
+    let h = sub('Le puzzle') + `<p class="intro">Prépare un puzzle avec une photo pour ${NAMES[other]}, avec un message qui s'affiche quand il est terminé. Puis résous le sien, chrono en marche !</p>`;
+    if (!mine || editState['p' + k]) h += `<label class="q" for="pzf">La photo de ton puzzle</label><input class="file" type="file" accept="image/*" id="pzf" data-pzfile="1"><img id="pzpv" class="pv" ${pzPending || mine?.a?.img ? `src="${pzPending || mine.a.img}"` : 'hidden'} alt=""><label class="q" for="pzm">Le message qui s'affiche à la fin</label><textarea id="pzm" rows="3">${esc(mine?.a?.msg || '')}</textarea><button class="btn" data-g="pzset" data-k="${k}">Enregistrer mon puzzle</button>`;
+    else h += `<p class="intro">Ton puzzle est prêt.${theirG ? ` ${NAMES[other]} l'a fini en ${(theirG.a.ms / 1000).toFixed(1)} s.` : ''} <button class="btn ghost" style="margin:0 0 0 6px;padding:6px 12px;min-height:0" data-g="pzedit" data-k="${k}">Modifier</button></p>`;
+    h += `<label class="q" style="margin-top:18px">Le puzzle de ${NAMES[other]}</label>`;
+    if (!theirs) return h + `<div class="wait">${NAMES[other]} n'a pas encore préparé son puzzle.</div>`;
+    if (myG) return h + `<img src="${img(theirs.a.img) ? theirs.a.img : ''}" class="pv" style="max-width:330px;margin:8px auto" alt=""><div class="note">${esc(theirs.a.msg)}</div><p class="match">Ton temps : ${(myG.a.ms / 1000).toFixed(1)} s${theirG ? ` · ${NAMES[other]} : ${(theirG.a.ms / 1000).toFixed(1)} s` : ''}</p>`;
+    const st = GS['p' + k] ||= (() => { let o; do { o = [0, 1, 2, 3, 4, 5, 6, 7, 8].sort(() => Math.random() - .5); } while (o.every((v, x) => v === x)); return { o, sel: -1, t0: 0 }; })();
+    const src = img(theirs.a.img) ? theirs.a.img : '';
+    return h + `<div class="pz">${st.o.map((t, pos) => `<button data-g="pzt" data-k="${k}" data-p="${pos}" class="${st.sel === pos ? 'sel' : ''}" style="background-image:url(${src});background-position:${(t % 3) * 50}% ${Math.floor(t / 3) * 50}%"></button>`).join('')}</div><p class="intro" style="text-align:center">Touche deux pièces pour les échanger.</p>`;
+  },
+  pict(n, i, blk) {
+    const { mine, theirs, myG, theirG } = two(n, i), k = `${n}_${i}`;
+    const myWord = blk.words[blk.pick[me]], theirWord = blk.words[blk.pick[other]];
+    let h = sub('Le dessin à deviner') + `<p class="intro">Dessine le mot que l'appli t'a tiré au sort, sans écrire de lettres ! ${NAMES[other]} doit deviner, et tu devines le sien.</p>`;
+    if (!mine || editState['d' + k]) h += `<div class="wait">Ton mot à dessiner : ${esc(myWord)}</div><div class="draw"><canvas id="cv${n}_${i}_0" width="800" height="600" data-cv="${n}_${i}_0"></canvas><div class="tools">${DCOLS.map(c => `<button type="button" class="sw ${dstate.color === c && !dstate.erase ? 'sel' : ''}" style="background:${c}" data-dcol="${c}" aria-label="Couleur"></button>`).join('')}<button type="button" class="tl ${dstate.size === 5 ? 'sel' : ''}" data-dsize="5">Fin</button><button type="button" class="tl ${dstate.size === 14 ? 'sel' : ''}" data-dsize="14">Épais</button><button type="button" class="tl" data-derase="1">Gomme</button><button type="button" class="tl" data-dclear="${n}_${i}_0">Recommencer</button></div></div><button class="btn" data-g="pxsave" data-k="${k}">Envoyer mon dessin</button>`;
+    else h += `<p class="intro">Ton dessin de « ${esc(myWord)} » est envoyé.${theirG ? ' ' + NAMES[other] + ' a proposé : ' + esc(theirG.a.join(', ')) : ''}</p>`;
+    h += `<label class="q" style="margin-top:18px">Le dessin de ${NAMES[other]}</label>`;
+    if (!theirs) return h + `<div class="wait">${NAMES[other]} n'a pas encore dessiné.</div>`;
+    return h + `<div class="duo" style="grid-template-columns:1fr"><div>${img(theirs.a[0])}</div></div>` + guessUI(n, i, theirWord, myG?.a || [], 'Ta réponse');
+  },
+  emoji(n, i) {
+    const { mine, theirs, myG, theirG } = two(n, i), k = `${n}_${i}`;
+    let h = sub('Devine la chanson en émojis') + `<p class="intro">Choisis une chanson et code-la uniquement avec des émojis. ${NAMES[other]} doit trouver laquelle !</p>`;
+    if (!mine || editState['e' + k]) h += `<label class="q" for="ee${k}">Tes émojis</label><input type="text" id="ee${k}" value="${esc(mine?.a?.emo || '')}" placeholder="🌙💃🎶…"><label class="q" for="ea${k}">La réponse (titre de la chanson)</label><input type="text" id="ea${k}" value="${esc(mine?.a?.ans || '')}"><button class="btn" data-g="eset" data-k="${k}">Enregistrer</button>`;
+    else h += `<p class="intro">Ta chanson : ${esc(mine.a.emo)} = « ${esc(mine.a.ans)} »${theirG ? '. ' + NAMES[other] + ' a proposé : ' + esc(theirG.a.join(', ')) : ''}</p>`;
+    h += `<label class="q" style="margin-top:18px">La chanson de ${NAMES[other]}</label>`;
+    if (!theirs) return h + `<div class="wait">${NAMES[other]} n'a pas encore codé sa chanson.</div>`;
+    return h + `<div class="big" style="font-size:44px;margin:10px 0">${esc(theirs.a.emo)}</div>` + guessUI(n, i, theirs.a.ans, myG?.a || [], 'Le titre de la chanson');
+  },
+  memory(n, i) {
+    const { mine, theirs } = two(n, i), k = `${n}_${i}`;
+    let h = sub('Le memory de nos photos') + `<p class="intro">Retrouve les paires parmi nos photos de ces dernières semaines, en un minimum de coups.</p>`;
+    const pics = [...new Set([get('asset1')?.img, get('asset2')?.img, ...Object.values(R).flatMap(d => Array.isArray(d?.a) ? d.a : (d?.a?.img ? [d.a.img] : []))].filter(x => img(x)))].slice(-6);
+    const res = (d, w) => d ? `${d.a.moves} coups · ${(d.a.ms / 1000).toFixed(0)} s` : '<em>pas encore joué</em>';
+    const score = `<div class="duo"><div><span class="who">Toi</span>${res(mine)}</div><div><span class="who">${NAMES[other]}</span>${res(theirs)}</div></div>`;
+    if (pics.length < 3) return h + `<div class="wait">Pas encore assez de photos pour jouer.</div>`;
+    const st = GS['mem' + k];
+    if (!st) return h + score + `<button class="btn" data-g="memgo" data-k="${k}">${mine ? 'Rejouer' : 'Jouer'}</button>`;
+    st.pics = pics;
+    return h + `<div class="mem">${st.c.map((p, x) => { const up = st.open.includes(x) || st.ok.includes(x); return `<button data-g="memc" data-k="${k}" data-x="${x}" class="${up ? 'up' : ''} ${st.ok.includes(x) ? 'ok' : ''}" style="${up ? `background-image:url(${pics[p]})` : ''}"></button>`; }).join('')}</div><p class="intro" style="text-align:center">${st.moves} coups</p>`;
+  },
+  vocal() {
+    const mineV = get('vocal_' + me), theirV = get('vocal_' + other);
+    const open = Date.now() >= Date.UTC(2026, 11, 4, 21);
+    let h = sub('Le vocal secret') + `<p class="intro">Enregistre-moi un message vocal (avec l'app Dictaphone, puis Partager → Enregistrer dans Fichiers), et dépose-le ici. On ne pourra les écouter qu'à partir de 22 h heure de Bordeaux (17 h en Martinique).</p>`;
+    h += `<label class="q" for="vf">Ton vocal pour ${NAMES[other]}</label>${mineV ? `<p class="match">Déposé : ${esc(mineV.name)}</p>` : ''}<input class="file" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac" id="vf" data-vocal="1"><div class="err" id="verr" hidden></div><p class="intro" id="vok"></p>`;
+    h += `<label class="q" style="margin-top:18px">Le vocal de ${NAMES[other]}</label>`;
+    if (!theirV) return h + `<div class="wait">${NAMES[other]} n'a pas encore déposé son vocal.</div>`;
+    if (!open) return h + `<div class="wait">Son vocal t'attend… rendez-vous à 22 h (17 h en Martinique).</div>`;
+    return h + `<div id="vplay"><button class="btn" data-g="vplay">Écouter</button></div>`;
+  },
+  catch(n, i) {
+    const { mine, theirs } = two(n, i), k = `${n}_${i}`;
+    let h = sub('Attrape les cœurs') + `<p class="intro">30 secondes pour attraper un maximum de cœurs en glissant le doigt. Attention aux nuages !</p>`;
+    h += `<div class="duo"><div><span class="who">Ton record</span>${mine ? mine.a : '–'}</div><div><span class="who">${NAMES[other]}</span>${theirs ? theirs.a : '<em>pas encore joué</em>'}</div></div>`;
+    return h + `<canvas class="game" id="gm${k}" width="360" height="480"></canvas><button class="btn" data-g="catchgo" data-k="${k}" style="display:flex;margin:0 auto">Jouer</button>`;
+  },
+  rank(n, i, blk) {
+    const k = `${n}_${i}`, doc = get(key(n, i, 'awen')), N = blk.items.length;
+    let h = `<h3>${esc(blk.title)}</h3><p class="intro">${esc(blk.intro)}</p>`;
+    const top = o => `<ol class="list">${o.map((x, r) => `<li style="${r < 5 ? 'font-weight:700' : 'opacity:.5'}">${esc(blk.items[x])}</li>`).join('')}</ol>`;
+    if (isOwner) return h + (doc ? `<p class="match">Les 5 premières, c'est acté !</p>` + top(doc.a) : `<div class="wait">Awen n'a pas encore fait son classement.</div>`);
+    if (doc && !editState['r' + k]) return h + `<p class="match">Nos 5 traditions, c'est acté !</p>` + top(doc.a) + `<button class="btn ghost" data-g="redit" data-k="${k}">Modifier mon classement</button>`;
+    const st = GS['r' + k] ||= { o: doc?.a ? [...doc.a] : [...Array(N).keys()] };
+    return h + st.o.map((x, r) => `<div style="display:flex;gap:8px;align-items:center;margin-top:8px;padding:10px;border-radius:14px;background:${r < 5 ? 'color-mix(in srgb,var(--coral) 14%,var(--bg))' : 'var(--bg)'}"><b style="font-family:Fredoka;font-size:20px;min-width:26px;color:var(--coral)">${r + 1}</b><span style="flex:1">${esc(blk.items[x])}</span><span style="display:flex;flex-direction:column;gap:4px"><button class="tl" data-g="rmove" data-k="${k}" data-r="${r}" data-d="-1" ${r === 0 ? 'disabled' : ''} aria-label="Monter">▲</button><button class="tl" data-g="rmove" data-k="${k}" data-r="${r}" data-d="1" ${r === N - 1 ? 'disabled' : ''} aria-label="Descendre">▼</button></span></div>${r === 4 ? '<p class="intro" style="text-align:center;margin:10px 0 0">— au-dessus de la ligne : les 5 qu\'on garde —</p>' : ''}`).join('') + `<button class="btn" data-g="rsave" data-k="${k}">Valider mon classement</button>`;
+  },
+  kisses(n, i) {
+    const { mine, theirs } = two(n, i), k = `${n}_${i}`;
+    const m = (mine?.a || 0) + (GS.kiss || 0), o = theirs?.a || 0;
+    return sub('Le compteur de bisous') + `<p class="intro">Tape sur le cœur pour m'envoyer des bisous. Tous nos bisous s'additionnent jusqu'aux retrouvailles !</p><div class="big" id="kt">${m + o}</div><p class="intro" style="text-align:center">bisous envoyés à deux · toi <span id="km">${m}</span> · ${NAMES[other]} ${o}</p><button class="kiss" data-g="kiss" data-k="${k}" aria-label="Envoyer un bisou"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#ff5a4e"/></svg></button>`;
+  }
+};
+let LL = null;
+function loadLeaflet() {
+  return LL ||= new Promise((res, rej) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'; s.onload = () => res(window.L); s.onerror = () => { LL = null; rej(); }; document.head.appendChild(s);
+  });
+}
+async function drawMap(k, edit) {
+  const box = document.getElementById('map' + k); if (!box) return;
+  try {
+    const L = await loadLeaflet(); if (!document.body.contains(box)) return;
+    box.innerHTML = '<div class="lf"></div>';
+    const st = GS[k], [n, i] = k.split('_').map(Number), { mine, theirs } = two(n, i);
+    const map = L.map(box.firstChild, { worldCopyJump: true, tap: false }).setView(st.view?.c || [25, -20], st.view?.z ?? 1);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(map);
+    map.on('moveend', () => { const c = map.getCenter(); st.view = { c: [c.lat, c.lng], z: map.getZoom() }; });
+    const icon = c => L.divIcon({ className: '', html: `<svg width="30" height="40" viewBox="-15 -38 30 40"><path d="M0 0 C-12 -15 -12 -36 0 -36 C12 -36 12 -15 0 0Z" fill="${c}" stroke="#fff" stroke-width="2"/><circle cy="-23" r="5" fill="#fff"/></svg>`, iconSize: [30, 40], iconAnchor: [15, 38] });
+    const pins = edit ? st.pins : (mine?.a || []);
+    pins.forEach(p => { const m = L.marker([p.lat, p.lon], { icon: icon('#ff5a4e'), draggable: edit }).addTo(map); if (p.name) m.bindTooltip(esc(p.name)); if (edit) m.on('dragend', () => { const q = m.getLatLng().wrap(); p.lat = q.lat; p.lon = q.lng; }); });
+    if (!edit && theirs) theirs.a.forEach(p => L.marker([p.lat, p.lon], { icon: icon('#12a4a0') }).addTo(map).bindTooltip(esc(p.name)));
+    if (!edit && !st.view) { const all = [...pins, ...(theirs?.a || [])]; if (all.length) map.fitBounds(all.map(p => [p.lat, p.lon]), { padding: [40, 40], maxZoom: 6 }); }
+    if (edit) map.on('click', e => { if (st.pins.length >= 3) return; keepNames(k); const q = e.latlng.wrap(); st.pins.push({ lat: q.lat, lon: q.lng, name: '' }); renderDay(); });
+  } catch (e) { box.innerHTML = '<p class="intro">La carte ne charge pas… vérifie ta connexion.</p>'; }
+}
+function keepNames(k) { (GS[k]?.pins || []).forEach((p, j) => { const el = document.getElementById(`pn${k}_${j}`); if (el) p.name = el.value; }); }
+function renderPromises() {
+  const w = DAYS[3].b.findIndex(b => b.type === 'wheel'); if (w < 0) return '';
+  const items = DAYS[3].b[w].items, ds = ['kevin', 'awen'].map(p => get(key(4, w, p))).filter(d => d?.a?.ok);
+  if (!ds.length) return '';
+  return `<h3>Nos défis promis</h3><p class="intro">Tirés à la roue le 22 novembre… c'est le moment !</p><ul class="list">${ds.map(d => `<li>${esc(items[d.a.idx])}</li>`).join('')}</ul><div style="height:18px"></div>`;
+}
+let kissTimer = null;
+const GAMEACT = {
+  rmove(t) { const k = t.dataset.k, st = GS['r' + k], r = +t.dataset.r, d = +t.dataset.d; [st.o[r], st.o[r + d]] = [st.o[r + d], st.o[r]]; renderDay(); },
+  redit(t) { editState['r' + t.dataset.k] = true; renderDay(); },
+  async rsave(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number); if (await save(key(n, i, me), { a: GS['r' + k].o }, null)) { delete editState['r' + k]; renderDay(); renderGrid(); } },
+  async spin(t) {
+    const [n, i] = t.dataset.k.split('_').map(Number), blk = DAYS[n - 1].b[i], N = blk.items.length, idx = Math.floor(Math.random() * N);
+    const sv = document.getElementById(`wh${n}_${i}`); busyGame = true; t.setAttribute('disabled', '');
+    const deg = 360 * 6 - (idx * 360 / N + 180 / N);
+    sv.style.transition = 'transform 3.6s cubic-bezier(.15,.85,.2,1)'; sv.style.transform = `rotate(${deg}deg)`;
+    await new Promise(r => setTimeout(r, 3800)); busyGame = false;
+    await save(key(n, i, me), { a: { idx } }, null); renderDay(); renderGrid();
+  },
+  async wsave(t) { const [n, i] = t.dataset.k.split('_').map(Number), m = get(key(n, i, me)); const txt = document.getElementById(`wt${n}_${i}`).value.trim(); if (await save(key(n, i, me), { a: { idx: m.a.idx, txt, ok: true } }, null)) { delete editState[`w${n}_${i}`]; renderDay(); } },
+  mapclear(t) { GS[t.dataset.k].pins = []; renderDay(); },
+  mapedit(t) { editState['m' + t.dataset.k] = true; renderDay(); },
+  async mapsave(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number); keepNames(k); const pins = GS[k].pins.map((p, j) => ({ ...p, name: p.name.trim() || 'Épingle ' + (j + 1) })); if (await save(key(n, i, me), { a: pins }, null)) { delete editState['m' + k]; renderDay(); renderGrid(); } },
+  async hset(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), v = document.getElementById('hp' + k).value.trim(); if (!v) return; if (await save(key(n, i, me), { a: v }, null)) { delete editState['h' + k]; renderDay(); renderGrid(); } },
+  async hl(t) {
+    const k = t.dataset.k, [n, i] = k.split('_').map(Number), st = GS['h' + k]; st.g.push(t.dataset.l);
+    const phrase = get(key(n, i, other)).a, letters = new Set(norm(phrase).replace(/[^a-z]/g, '')), err = st.g.filter(c => !letters.has(c)).length;
+    const won = [...letters].every(c => st.g.includes(c));
+    if (won || err >= 7) await save(key(n, i, 'g' + me), { a: { ok: won, err } }, null);
+    renderDay();
+  },
+  async smset(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), v = document.getElementById('sm' + k).value.trim(); if (!v) return; if (await save(key(n, i, me), { a: v }, null)) { delete editState['s' + k]; renderDay(); renderGrid(); } },
+  smedit(t) { editState['s' + t.dataset.k] = true; renderDay(); },
+  async gsave(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), N = DAYS[n - 1].b[i].items.length; const a = [...Array(N)].map((_, j) => +document.getElementById(`ga${k}_${j}`).value); if (await save(key(n, i, me), { a }, null)) { delete editState['g' + k]; renderDay(); renderGrid(); } },
+  gedit(t) { editState['g' + t.dataset.k] = true; renderDay(); },
+  async pzset(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), old = get(key(n, i, me))?.a; const im = pzPending || old?.img; if (!im) return; if (await save(key(n, i, me), { a: { img: im, msg: $('#pzm').value.trim() } }, null)) { pzPending = null; delete editState['p' + k]; renderDay(); renderGrid(); } },
+  pzedit(t) { editState['p' + t.dataset.k] = true; renderDay(); },
+  async pzt(t) {
+    const k = t.dataset.k, [n, i] = k.split('_').map(Number), st = GS['p' + k], p = +t.dataset.p;
+    if (!st.t0) { st.t0 = Date.now(); busyGame = true; }
+    if (st.sel < 0) st.sel = p; else { [st.o[st.sel], st.o[p]] = [st.o[p], st.o[st.sel]]; st.sel = -1; }
+    if (st.o.every((v, x) => v === x)) { busyGame = false; await save(key(n, i, 'g' + me), { a: { ms: Date.now() - st.t0 } }, null); }
+    renderDay();
+  },
+  async pxsave(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), d = photos[`${n}_${i}_0`]; if (!d) return; if (await save(key(n, i, me), { a: [d] }, null)) { delete editState['d' + k]; renderDay(); renderGrid(); } },
+  async guess(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), v = document.getElementById('gu' + k).value.trim(); if (!v) return; const prev = get(key(n, i, 'g' + me))?.a || []; if (await save(key(n, i, 'g' + me), { a: [...prev, v] }, null)) renderDay(); },
+  async eset(t) { const k = t.dataset.k, [n, i] = k.split('_').map(Number), emo = document.getElementById('ee' + k).value.trim(), ans = document.getElementById('ea' + k).value.trim(); if (!emo || !ans) return; if (await save(key(n, i, me), { a: { emo, ans } }, null)) { delete editState['e' + k]; renderDay(); renderGrid(); } },
+  memgo(t) {
+    const k = t.dataset.k, [n, i] = k.split('_').map(Number);
+    const pics = [...new Set([get('asset1')?.img, get('asset2')?.img, ...Object.values(R).flatMap(d => Array.isArray(d?.a) ? d.a : (d?.a?.img ? [d.a.img] : []))].filter(x => img(x)))].slice(-6);
+    GS['mem' + k] = { c: [...pics.keys(), ...pics.keys()].sort(() => Math.random() - .5), open: [], ok: [], moves: 0, t0: Date.now() }; busyGame = true; renderDay();
+  },
+  async memc(t) {
+    const k = t.dataset.k, [n, i] = k.split('_').map(Number), st = GS['mem' + k], x = +t.dataset.x;
+    if (st.lock || st.open.includes(x) || st.ok.includes(x)) return;
+    st.open.push(x);
+    if (st.open.length === 2) {
+      st.moves++; const [a, b] = st.open;
+      if (st.c[a] === st.c[b]) { st.ok.push(a, b); st.open = []; }
+      else { st.lock = true; renderDay(); await new Promise(r => setTimeout(r, 900)); st.open = []; st.lock = false; }
+    }
+    if (st.ok.length === st.c.length) {
+      const res = { moves: st.moves, ms: Date.now() - st.t0 }, best = get(key(n, i, me))?.a;
+      delete GS['mem' + k]; busyGame = false;
+      if (!best || res.moves < best.moves || (res.moves === best.moves && res.ms < best.ms)) await save(key(n, i, me), { a: res }, null);
+    }
+    renderDay(); renderGrid();
+  },
+  async vplay(t) {
+    t.setAttribute('disabled', ''); t.textContent = 'Chargement…';
+    try { const v = await rpc('pc_vocal', { t: TOKEN }); if (!v?.data || !/^data:(audio|video)\//.test(v.data)) throw 0; const url = URL.createObjectURL(await (await fetch(v.data)).blob()); $('#vplay').innerHTML = `<audio controls src="${url}" style="width:100%;margin-top:8px"></audio>`; }
+    catch { t.textContent = 'Pas encore disponible'; }
+  },
+  catchgo(t) {
+    const k = t.dataset.k, [n, i] = k.split('_').map(Number), cv = document.getElementById('gm' + k), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    t.setAttribute('disabled', ''); busyGame = true;
+    let x = W / 2, score = 0, items = [], last = 0, t0 = performance.now();
+    const mv = e => { const r = cv.getBoundingClientRect(); x = Math.max(30, Math.min(W - 30, (e.clientX - r.left) * W / r.width)); };
+    cv.addEventListener('pointermove', mv); cv.addEventListener('pointerdown', mv);
+    const heart = (cx, cy, s, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(cx, cy + s * .35); g.bezierCurveTo(cx - s, cy - s * .4, cx - s * .35, cy - s, cx, cy - s * .45); g.bezierCurveTo(cx + s * .35, cy - s, cx + s, cy - s * .4, cx, cy + s * .35); g.fill(); };
+    const loop = now => {
+      const el = (now - t0) / 1000, left = Math.max(0, 30 - el);
+      if (now - last > Math.max(260, 650 - el * 14)) { last = now; items.push({ x: 20 + Math.random() * (W - 40), y: -20, v: 2.2 + Math.random() * 2 + el / 10, bad: Math.random() < .22 }); }
+      g.clearRect(0, 0, W, H);
+      items.forEach(it => { it.y += it.v; if (it.bad) { g.fillStyle = '#9aa3ad'; g.beginPath(); g.arc(it.x - 8, it.y, 10, 0, 7); g.arc(it.x + 6, it.y - 4, 12, 0, 7); g.arc(it.x + 16, it.y + 2, 8, 0, 7); g.fill(); } else heart(it.x, it.y, 16, '#ff5a4e'); if (Math.abs(it.x - x) < 36 && it.y > H - 60 && it.y < H - 30 && !it.hit) { it.hit = true; score += it.bad ? -3 : 1; } });
+      items = items.filter(it => !it.hit && it.y < H + 30);
+      g.fillStyle = '#4a1d3a'; g.fillRect(x - 34, H - 34, 68, 16); g.beginPath(); g.arc(x, H - 34, 34, Math.PI, 0); g.fillStyle = 'rgba(74,29,58,.25)'; g.fill();
+      g.fillStyle = '#3a1430'; g.font = '700 20px Nunito, sans-serif'; g.textAlign = 'left'; g.fillText('♥ ' + score, 12, 28); g.textAlign = 'right'; g.fillText(Math.ceil(left) + ' s', W - 12, 28);
+      if (left > 0) requestAnimationFrame(loop);
+      else { busyGame = false; g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(0, 0, W, H); g.fillStyle = '#ff5a4e'; g.textAlign = 'center'; g.font = '700 40px Fredoka, sans-serif'; g.fillText(score + ' cœurs !', W / 2, H / 2); const best = get(key(n, i, me))?.a || -1e9; (score > best ? save(key(n, i, me), { a: score }, null) : Promise.resolve()).then(() => setTimeout(() => { renderDay(); renderGrid(); }, 1500)); }
+    };
+    requestAnimationFrame(loop);
+  },
+  kiss(t) {
+    const k = t.dataset.k, [n, i] = k.split('_').map(Number);
+    GS.kiss = (GS.kiss || 0) + 1; busyGame = true;
+    const m = (get(key(n, i, me))?.a || 0) + GS.kiss, o = get(key(n, i, other))?.a || 0;
+    $('#kt').textContent = m + o; $('#km').textContent = m;
+    t.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)' }, { transform: 'scale(1)' }], 220);
+    clearTimeout(kissTimer); kissTimer = setTimeout(async () => { const add = GS.kiss; const base = get(key(n, i, me))?.a || 0; if (await save(key(n, i, me), { a: base + add }, null)) { GS.kiss -= add; } busyGame = false; }, 1500);
+  }
+};
+function renderLetter(n, i, blk) {
+  const doc = get(blk.key);
+  if (isOwner) {
+    return `<h3>Ta lettre pour Awen</h3>${get(key(n, 9, 'awen')) ? '<p class="match">Awen a lu ta lettre.</p>' : ''}<p class="intro">Elle la découvrira le jour ${n}. Tu peux l'écrire maintenant et la modifier jusque-là.</p><form data-form="letter" data-key="${blk.key}"><textarea rows="10" aria-label="Lettre">${esc(doc?.text || '')}</textarea><button class="btn" type="submit">Enregistrer la lettre</button><div class="err" hidden></div></form>`;
+  }
+  return doc?.text ? `<div class="note">${esc(doc.text)}<span class="sig">Kevin</span></div>` : `<div class="note">Kevin est encore en train d'écrire cette lettre… reviens un peu plus tard.</div>`;
+}
+
+function renderRecap() {
+  const A = (n, i, w) => get(key(n, i, w))?.a;
+  const both = (n, i) => [A(n, i, 'kevin'), A(n, i, 'awen')];
+  const items = (n, i) => DAYS[n - 1].b[i]?.items || [];
+  const W = ['kevin', 'awen'], NM = w => w === me ? 'Toi' : NAMES[w];
+  const pic = (src, cap, rot, cls = '') => img(src) ? `<figure class="bk-pol ${cls}" style="--r:${rot}deg">${img(src)}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>` : '';
+  const ch = (no, title, sub, cls = '') => `<header class="bk-ch ${cls}"><span>Chapitre ${no}</span><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>`;
+  const pct = (n, i) => { const [a, b] = both(n, i); if (!a || !b) return null; return Math.round(a.filter((v, x) => v === b[x]).length / a.length * 100); };
+  const heart = (p, label) => p == null ? '' : `<div class="bk-heart"><svg viewBox="0 0 24 22"><defs><clipPath id="hc${label.length}${p}"><rect x="0" y="${22 - 22 * p / 100}" width="24" height="22"/></clipPath></defs><path d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="none" stroke="#ff5a4e" stroke-width="1.4"/><path clip-path="url(#hc${label.length}${p})" d="M12 21s-9-5.6-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.4-9 12-9 12z" fill="#ff5a4e"/></svg><b>${p} %</b><span>${esc(label)}</span></div>`;
+  const pair = (q, a, b, cls = '') => { if (/^data:/.test(a)) a = ''; if (/^data:/.test(b)) b = ''; return (a || b) ? `<div class="bk-pair ${cls}"><h4>${esc(q)}</h4><div><p><i>${NM('kevin')}</i>${esc(a || '…')}</p><p><i>${NM('awen')}</i>${esc(b || '…')}</p></div></div>` : ''; };
+  const sec = (html) => { const body = html.replace(/<header[\s\S]*?<\/header>/, ''); return (body.replace(/<[^>]+>/g, '').trim() || /<img|<svg|class="map"/.test(body)) ? `<section class="bk-sec">${html}</section>` : ''; };
+  let out = '';
+
+  // Couverture
+  const games = DAYS.reduce((s, d, k) => s + d.b.filter((b, i) => get(key(k + 1, i, 'kevin')) && get(key(k + 1, i, 'awen'))).length, 0);
+  const kiss = (A(18, 2, 'kevin') || 0) + (A(18, 2, 'awen') || 0);
+  out += `<div class="bk-cover"><div class="bk-cover-pic">${img(get('asset1')?.img)}</div><div class="bk-cover-t"><span>Le livre de</span><h1>Nous deux</h1><p>19 novembre → 7 décembre 2026</p><div class="bk-stats"><div><b>19</b>jours</div><div><b>${games}</b>jeux à deux</div><div><b>${kiss}</b>bisous</div></div></div></div>`;
+
+  // Ch 1 Le voyage
+  { let h = ch(1, 'Le voyage', 'Toi là-bas, moi ici… et le cœur entre les deux.');
+    const n1 = get('note1')?.text; if (n1) h += `<blockquote class="bk-note">${esc(n1)}<span>Kevin, le 19 novembre</span></blockquote>`;
+    const [k5, a5] = both(5, 0), a17 = A(17, 0, 'awen');
+    h += `<div class="bk-pols">${pic(a5?.[0], a5?.[1] || 'La Martinique', -4)}${pic(k5?.[0], k5?.[1] || 'Bordeaux', 3)}${pic(a17?.[0], 'Un moment marquant', -2)}</div>`;
+    if (a17?.[1]) h += `<blockquote class="bk-note small">${esc(a17[1])}<span>Awen</span></blockquote>`;
+    out += sec(h); }
+
+  // Ch 2 On se découvre
+  { let h = ch(2, 'On se découvre', 'Portraits, choix et pronostics.');
+    const [k2, a2] = both(2, 0), q2 = items(2, 0);
+    if (k2 || a2) h += `<div class="bk-cards">${q2.map((it, j) => `<div class="bk-card"><small>${esc(it.q.replace(/^Si tu étais (un|une) /, '').replace(' ?', ''))}</small><p><i>${NM('kevin')}</i>${esc(k2?.[j] || '…')}</p><p><i>${NM('awen')}</i>${esc(a2?.[j] || '…')}</p></div>`).join('')}</div>`;
+    h += `<div class="bk-hearts">${heart(pct(1, 1), 'Ceci ou cela')}${heart(pct(14, 0), 'Plutôt… ou plutôt ?')}</div>`;
+    const [k8, a8] = both(8, 0);
+    if (k8 && a8) h += `<h3 class="bk-h3">Nos pronostics</h3><div class="bk-vs">${items(8, 0).map((q, j) => `<div><span>${esc(q)}</span><b class="${k8[j] === a8[j] ? 'ok' : ''}">${k8[j] === a8[j] ? NAMES[k8[j]] : 'On n\'est pas d\'accord'}</b></div>`).join('')}</div>`;
+    out += sec(h); }
+
+  // Ch 3 Ce qui nous rapproche
+  { let h = ch(3, 'Ce qui nous rapproche', 'Nos petits secrets, nos mots doux.');
+    const [k6, a6] = both(6, 0);
+    if (k6 || a6) h += `<div class="bk-two">${W.map(w => { const d = A(6, 0, w); return d ? `<div class="bk-paper"><h4>Deux vérités, un mensonge · ${NM(w)}</h4>${d.s.map((x, j) => `<p class="${j === d.lie ? 'lie' : ''}">${esc(x)}</p>`).join('')}</div>` : ''; }).join('')}</div>`;
+    const [k6h, a6h] = both(6, 1), [k7s, a7s] = both(7, 1);
+    if (k6h || a6h) h += `<div class="bk-two">${W.map(w => { const p = A(6, 1, w); return p ? `<div class="bk-tag-big"><small>Phrase mystère de ${NM(w)}</small>${esc(p)}</div>` : ''; }).join('')}</div>`;
+    if (k7s || a7s) h += `<div class="bk-two">${W.map(w => { const p = A(7, 1, w); return p ? `<blockquote class="bk-note small">${esc(p)}<span>Message caché de ${NM(w)}</span></blockquote>` : ''; }).join('')}</div>`;
+    const [k10, a10] = both(10, 0);
+    if (k10 || a10) h += items(10, 0).map((it, j) => pair(qtx(it), k10?.[j], a10?.[j])).join('');
+    out += sec(h); }
+
+  // Ch 4 Notre playlist
+  { const songs = []; W.forEach(w => { const d = A(13, 0, w); if (d) [d[0], d[2]].forEach(x => x && songs.push([x, w])); });
+    const emo = W.map(w => [A(13, 1, w), w]).filter(x => x[0]);
+    if (songs.length || emo.length) { let h = ch(4, 'Notre playlist', 'La bande-son de ces trois semaines.');
+      h += `<div class="bk-vinyl"><div class="bk-disc"><span></span></div><ol>${songs.map(([s, w]) => `<li>${esc(s)}<i>${NM(w)}</i></li>`).join('')}</ol></div>`;
+      if (emo.length) h += `<div class="bk-two">${emo.map(([e, w]) => `<div class="bk-tag-big"><small>${NM(w)} en émojis</small><span style="font-size:34px">${esc(e.emo)}</span>${esc(e.ans)}</div>`).join('')}</div>`;
+      out += sec(h); } }
+
+  // Ch 5 Nos jeux
+  { const g = w => get(key(10, 1, 'g' + w))?.a, m = w => A(14, 1, w), c = w => A(17, 2, w), hm = w => get(key(6, 1, 'g' + w))?.a, ks = w => A(18, 2, w);
+    const rows = [
+      ['Attrape les cœurs', w => c(w) ?? null, (a, b) => a > b, v => v + ' cœurs'],
+      ['Puzzle', w => g(w)?.ms ?? null, (a, b) => a < b, v => (v / 1000).toFixed(1) + ' s'],
+      ['Memory', w => m(w)?.moves ?? null, (a, b) => a < b, v => v + ' coups'],
+      ['Mot mystère', w => hm(w) ? (hm(w).ok ? hm(w).err : 99) : null, (a, b) => a < b, v => v === 99 ? 'perdu' : v + ' erreur' + (v > 1 ? 's' : '')],
+      ['Bisous envoyés', w => ks(w) ?? null, (a, b) => a > b, v => v]
+    ].map(([t, f, better, fmt]) => { const a = f('kevin'), b = f('awen'); if (a == null && b == null) return ''; const win = a != null && b != null && a !== b ? (better(a, b) ? 'kevin' : 'awen') : null; return `<tr><th>${t}</th><td class="${win === 'kevin' ? 'win' : ''}">${a == null ? '–' : fmt(a)}</td><td class="${win === 'awen' ? 'win' : ''}">${b == null ? '–' : fmt(b)}</td></tr>`; }).join('');
+    const pk = W.map(w => [A(12, 1, w)?.[0], w]).filter(x => img(x[0]));
+    if (rows || pk.length) { let h = ch(5, 'Nos jeux', 'Le tableau des scores.');
+      if (rows) h += `<table class="bk-score"><thead><tr><th></th><th>${NM('kevin')}</th><th>${NM('awen')}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      if (pk.length) { const blk = DAYS[11].b[1]; h += `<div class="bk-frames">${pk.map(([s, w]) => `<figure class="bk-frame">${img(s)}<figcaption>« ${esc(blk.words[blk.pick[w]])} », par ${NM(w)}</figcaption></figure>`).join('')}</div>`; }
+      out += sec(h); } }
+
+  // Ch 6 Rien que nous
+  { let h = ch(6, 'Rien que nous', 'Les pages qu\'on ne montre à personne…', 'dark');
+    const [k3, a3] = both(3, 0), [k11, a11] = both(11, 0);
+    h += `<div class="bk-pols">${pic(a3?.[0], a3?.[1], -3)}${pic(k3?.[0], k3?.[1], 4)}${pic(a11?.[0], a11?.[1], 2)}${pic(k11?.[0], k11?.[1], -4)}</div>`;
+    h += `<div class="bk-hearts">${heart(pct(4, 0), 'Ceci ou cela coquin')}</div>`;
+    if (k11?.[2] || a11?.[2]) h += pair(items(11, 0)[2]?.q || 'Dans un lit, là, maintenant…', k11?.[2], a11?.[2], 'dark');
+    const [k12, a12] = both(12, 0);
+    if (k12 || a12) h += items(12, 0).map((it, j) => pair(qtx(it), k12?.[j], a12?.[j], 'dark')).join('');
+    const [k9, a9] = both(9, 0);
+    if (k9 && a9) { const ys = items(9, 0).filter((_, j) => k9[j] === 'o' && a9[j] === 'o'); if (ys.length) h += `<h3 class="bk-h3">Nos envies partagées</h3><div class="bk-tags">${ys.map(x => `<span>${esc(x)}</span>`).join('')}</div>`; }
+    const [k9g, a9g] = both(9, 1);
+    if (k9g || a9g) h += `<div class="bk-bars">${items(9, 1).map((q, j) => `<div><span>${esc(q)}</span>${k9g ? `<p><i>${NM('kevin')}</i><em style="width:${k9g[j]}%"></em><b>${k9g[j]}</b></p>` : ''}${a9g ? `<p class="o"><i>${NM('awen')}</i><em style="width:${a9g[j]}%"></em><b>${a9g[j]}</b></p>` : ''}</div>`).join('')}</div>`;
+    const s6 = sec(h); if (s6) out += `<div class="bk-dark">${s6}</div>`; }
+
+  // Ch 7 Notre futur
+  { let h = ch(7, 'Notre futur', 'Ce qu\'on s\'imagine, ensemble.');
+    if (A(5, 1, 'kevin') || A(5, 1, 'awen')) { GS['5_1'] ||= { pins: [] }; POST.push(() => drawMap('5_1', false)); h += `<h3 class="bk-h3">La carte de nos rêves</h3><div class="map" id="map5_1"></div><div class="bk-two">${W.map(w => { const p = A(5, 1, w); return p ? `<div class="bk-paper"><h4>${NM(w)}</h4>${p.map(x => `<p>${esc(x.name)}</p>`).join('')}</div>` : ''; }).join('')}</div>`; }
+    const [k15, a15] = both(15, 0), q15 = items(15, 0);
+    if (img(k15?.[3]) || img(a15?.[3])) h += `<h3 class="bk-h3">Notre futur, dessiné</h3><div class="bk-frames">${W.map(w => { const d = A(15, 0, w)?.[3]; return img(d) ? `<figure class="bk-frame">${img(d)}<figcaption>par ${NM(w)}</figcaption></figure>` : ''; }).join('')}</div>`;
+    if (k15 || a15) h += [0, 1, 2, 4].map(j => pair(qtx(q15[j]), k15?.[j], a15?.[j])).join('');
+    const [k7, a7] = both(7, 0);
+    if (k7 || a7) h += `<h3 class="bk-h3">Nos futures petites habitudes</h3><div class="bk-posts">${items(7, 0).map((it, j) => `<div class="bk-post" style="--r:${(j % 3 - 1) * 2}deg"><small>${esc(qtx(it).replace(/^Notre |^Le |^La /, ''))}</small><p><i>${NM('kevin')}</i>${esc(k7?.[j] || '…')}</p><p><i>${NM('awen')}</i>${esc(a7?.[j] || '…')}</p></div>`).join('')}</div>`;
+    const r17 = A(17, 1, 'awen');
+    if (r17) { const it = items(17, 1); h += `<h3 class="bk-h3">Nos 5 traditions</h3><div class="bk-podium">${[1, 0, 2].map(r => `<div class="p${r + 1}"><p>${esc(it[r17[r]])}</p><b>${r + 1}</b></div>`).join('')}</div><ol class="bk-rest" start="4">${[3, 4].map(r => `<li>${esc(it[r17[r]])}</li>`).join('')}</ol>`; }
+    out += sec(h); }
+
+  // Ch 8 Ce qui nous attend
+  { let h = ch(8, 'Ce qui nous attend', 'Les promesses de ces trois semaines.');
+    if (get('surprise3')) h += `<div class="bk-ticket"><div><small>Billet pour deux</small><b>PortAventura</b><span>Week-end du 18 décembre</span></div><i>18<br>DÉC</i></div>`;
+    const wl = DAYS[3].b[1], dz = W.map(w => [A(4, 1, w), w]).filter(x => x[0]?.ok);
+    if (dz.length) h += `<div class="bk-two">${dz.map(([d, w]) => `<div class="bk-ticket small"><div><small>Défi tiré par ${NM(w)}</small><b>${esc(wl.items[d.idx])}</b>${d.txt ? `<span>${esc(d.txt)}</span>` : ''}</div><i>À<br>VALOIR</i></div>`).join('')}</div>`;
+    const [k15, a15] = both(15, 0);
+    if (k15?.[5] || a15?.[5]) h += pair('La première chose qu\'on fait en se retrouvant', k15?.[5], a15?.[5]);
+    out += sec(h); }
+
+  // Dernière page : la gare
+  { const [k8b, a8b] = both(8, 1), [k8, a8] = both(8, 0); let h = `<header class="bk-ch"><span>Dernière page</span><h2>Demain, à la gare…</h2></header>`;
+    h += `<svg class="bk-train" viewBox="0 0 320 90"><rect x="0" y="74" width="320" height="6" rx="3" fill="#4a1d3a"/><rect x="20" y="30" width="190" height="40" rx="12" fill="#ff5a4e"/><rect x="200" y="36" width="60" height="34" rx="14" fill="#ff5a4e"/>${[0, 1, 2, 3].map(x => `<rect x="${34 + x * 42}" y="38" width="30" height="16" rx="4" fill="#fff1ec"/>`).join('')}<circle cx="60" cy="74" r="7" fill="#4a1d3a"/><circle cx="170" cy="74" r="7" fill="#4a1d3a"/><circle cx="230" cy="74" r="7" fill="#4a1d3a"/><path d="M290 66c-6-5-10-9-10-14a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 5-4 9-10 14z" fill="#ff5a4e"/></svg>`;
+    if (k8b || a8b) h += `<div class="bk-bubbles">${W.map(w => { const t = A(8, 1, w)?.[0]; return t ? `<p class="${w}"><i>${NM(w)}</i>Le 7 décembre, à la gare, on… ${esc(t)}</p>` : ''; }).join('')}</div>`;
+    if (k8 || a8) { const q = items(8, 0); h += `<div class="bk-vs">${[0, 7].map(j => `<div><span>${esc(q[j])}</span><b>${NM('kevin')} parie sur ${k8 ? NAMES[k8[j]] : '…'} · ${NM('awen')} parie sur ${a8 ? NAMES[a8[j]] : '…'}</b></div>`).join('')}</div>`; }
+    h += `<p class="bk-end">Plus qu'un dodo.</p>`;
+    out += sec(h); }
+
+  POST.push(() => { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 }); document.querySelectorAll('.bk-sec,.bk-cover').forEach(el => io.observe(el)); });
+  return `<div class="book">${out}</div>`;
+}
+function qtx(it) { return (me === 'kevin' && it?.qk) ? it.qk : (it?.q || ''); }
+
+function renderCoupons(n, i, blk) {
+  const used = get(key(n, i, 'awen'))?.used || [];
+  if (!isOwner) {
+    POST.push(initScratch);
+    return `<h3>Tes bons, valables dès ton retour</h3><p class="intro">Gratte chaque bon pour le découvrir, puis touche « Utiliser » quand tu veux en profiter. Je suis obligé de dire oui.</p>` + blk.items.map((c, j) => {
+      const u = used.includes(j), sid = `cp${n}_${j}`;
+      return scratchDone(sid) || u ? `<div class="coupon ${u ? 'used' : ''}"><b>${esc(c)}</b>${u ? '<span class="match">utilisé</span>' : `<button class="btn" data-coupon="${n}_${i}_${j}">Utiliser</button>`}</div>` : `<div class="coupon" style="padding:0;display:block">${scratchHTML(sid, `<b>${esc(c)}</b>`, 'Bon n°' + (j + 1))}</div>`;
+    }).join('');
+  }
+  return `<h3>Tes bons, valables dès ton retour</h3><p class="intro">${isOwner ? 'Awen verra ici les bons utilisés.' : 'Touche « Utiliser » quand tu veux en profiter. Je suis obligé de dire oui.'}</p>` + blk.items.map((c, j) => {
+    const u = used.includes(j);
+    return `<div class="coupon ${u ? 'used' : ''}"><b>${esc(c)}</b>${u ? '<span class="match">utilisé</span>' : isOwner ? '<span class="miss">dispo</span>' : `<button class="btn" data-coupon="${n}_${i}_${j}">Utiliser</button>`}</div>`;
+  }).join('');
+}
+
+const editState = {}, draft = {};
+let openDay = 0;
+function renderDay() {
+  const n = openDay; if (!n) return;
+  POST = [];
+  const d = DAYS[n - 1];
+  const html = d.b.map((blk, i) => {
+    if (blk.type === 'skip') return '';
+    let inner = '';
+    if (blk.type === 'note') inner = `<div class="note">${esc(get(blk.key)?.text || '…')}<span class="sig">Kevin</span></div>`;
+    else if (blk.type === 'q') inner = renderQ(n, i, blk) + (blk.surprise ? renderSurprise(n, i, blk) : '');
+    else if (blk.type === 'choices') inner = renderChoices(n, i, blk, false);
+    else if (blk.type === 'vote') inner = renderChoices(n, i, blk, true);
+    else if (blk.type === 'truths') inner = renderTruths(n, i, blk);
+    else if (blk.type === 'envies') inner = renderEnvies(n, i, blk);
+    else if (GAMES[blk.type]) inner = GAMES[blk.type](n, i, blk);
+    else if (blk.type === 'quiz') inner = renderQuiz(n, i, blk);
+    else if (blk.type === 'letter') inner = renderLetter(n, i, blk);
+    else if (blk.type === 'recap') inner = renderRecap();
+    else if (blk.type === 'coupons') inner = renderPromises() + renderCoupons(n, i, blk);
+    return `<div class="block">${inner}</div>`;
+  }).join('');
+  const active = document.activeElement?.id;
+  const keep = {}; document.querySelectorAll('#dayIn textarea[id],#dayIn input[type=text][id]').forEach(el => keep[el.id] = el.value);
+  $('#dayIn').innerHTML = `<button class="back" id="back">← Retour au calendrier</button><div class="dayhead"><div class="k">Jour ${n} · ${dateOf(n)}${!unlocked(n) ? ' · aperçu (Awen ne la voit pas encore)' : ''}</div><h1>${esc(d.t)}</h1></div>${html}`
+    ;
+  for (const id in keep) { const el = document.getElementById(id); if (el) el.value = keep[id]; }
+  for (const id in photos) { const pv = document.getElementById('pv' + id); if (pv) { pv.src = photos[id]; pv.hidden = false; } }
+  if (active && document.getElementById(active)) document.getElementById(active).focus();
+  initCanvases();
+  POST.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+  autoSurprise();
+}
+
+function markRead() {
+  const n = openDay;
+  if (!n || isOwner || !unlocked(n) || get(key(n, 9, 'awen'))) return;
+  if (DAYS[n - 1].b.some((b, i) => blockState(n, i, b))) return;
+  R[key(n, 9, 'awen')] = { read: true };
+  save(key(n, 9, 'awen'), { read: true }, null).then(() => renderGrid());
+}
+function route() {
+  const m = location.hash.match(/^#jour-(\d+)$/);
+  const n = m ? +m[1] : 0;
+  if (n >= 1 && n <= 19 && (unlocked(n) || isOwner)) { if (openDay !== n) { openDay = n; renderDay(); $('#day').scrollTop = 0; } if (window.__loaded) markRead(); $('#day').classList.add('on'); document.body.style.overflow = 'hidden'; }
+  else { openDay = 0; $('#day').classList.remove('on'); document.body.style.overflow = ''; renderGrid(); }
+}
+
+// --- écriture ---
+async function rpc(fn, body) {
+  const r = await fetch(`${SB}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) { const e = new Error(await r.text()); e.status = r.status; throw e; }
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+async function save(k, data, errEl) {
+  try { await rpc('pc_save', { t: TOKEN, k, d: { ...data, at: Date.now() } }); R[k] = { ...data }; return true; }
+  catch (e) {
+    if (errEl) { errEl.hidden = false; errEl.textContent = /too large/.test(e.message) ? "La photo est trop lourde, essaie avec une autre." : "Petit souci de connexion, réessaie dans un instant."; }
+    return false;
+  }
+}
+function compress(file, max = 900, q = .72) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { const s = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); let d = c.toDataURL('image/jpeg', q); if (d.length > 200000) { const c2 = document.createElement('canvas'); const s2 = 600 / Math.max(c.width, c.height); c2.width = Math.round(c.width * s2); c2.height = Math.round(c.height * s2); c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height); d = c2.toDataURL('image/jpeg', .62); } res(d); };
+    im.onerror = rej; im.src = u;
+  });
+}
+const photos = {};
+document.addEventListener('change', async e => {
+  const f = e.target; if (f.type !== 'file' || !f.files[0]) return;
+  if (f.dataset.pzfile) { try { pzPending = await squareImg(f.files[0], 600); $('#pzpv').src = pzPending; $('#pzpv').hidden = false; } catch { } return; }
+  if (f.dataset.vocal) {
+    const file = f.files[0], err = $('#verr'); err.hidden = true;
+    if (file.size > 5e6) { err.hidden = false; err.textContent = 'Vocal trop long (5 Mo maximum, environ 4-5 minutes).'; return; }
+    const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+    $('#vok').textContent = 'Envoi…';
+    if (await save('vocal_' + me, { name: file.name, data: /^data:;/.test(data) ? data.replace('data:;', 'data:audio/mp4;') : data }, err)) { R['vocal_' + me] = { name: file.name }; renderDay(); renderGrid(); }
+    return;
+  }
+  if (f.dataset.surprise) {
+    const file = f.files[0], err = $('#serr'); err.hidden = true;
+    if (file.size > 4.5e6) { err.hidden = false; err.textContent = 'Fichier trop lourd (4 Mo maximum).'; return; }
+    const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+    pendingSurprise = { name: file.name, type: file.type || 'application/pdf', data: /^data:;base64,/.test(data) ? data.replace('data:;', 'data:application/pdf;') : data };
+    $('#sok').textContent = `Fichier prêt : ${file.name}. Clique sur « Enregistrer la surprise ».`; return;
+  }
+  if (f.dataset.asset) { const err = $('#kerr'); err.hidden = true; try { const d = await compress(f.files[0], 900, .75); if (await save(f.dataset.asset, { img: d }, err)) { $('#kok').textContent = 'Photo enregistrée.'; paintHome(); } } catch { err.hidden = false; err.textContent = "Impossible de lire cette photo."; } return; }
+  const form = f.closest('form'); const id = `${form.dataset.n}_${form.dataset.i}_${f.dataset.j}`;
+  try { photos[id] = await compress(f.files[0]); const pv = document.getElementById('pv' + id); pv.src = photos[id]; pv.hidden = false; } catch { }
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, err = form.querySelector('.err'), btn = form.querySelector('.btn'); err.hidden = true;
+  if (form.dataset.form === 'letter') {
+    btn.setAttribute('disabled', ''); const ok = await save(form.dataset.key, { text: form.querySelector('textarea').value.trim() }, err); btn.removeAttribute('disabled');
+    if (ok) { btn.textContent = 'Lettre enregistrée'; setTimeout(() => btn.textContent = 'Enregistrer la lettre', 1800); } return;
+  }
+  const n = +form.dataset.n, i = +form.dataset.i, blk = DAYS[n - 1].b[i];
+  if (form.dataset.form === 'truths') {
+    const s = [...form.querySelectorAll('textarea')].map(t => t.value.trim()); const lie = form.querySelector('input[name=lie]:checked');
+    if (s.some(x => !x) || !lie) { err.hidden = false; err.textContent = 'Écris les trois affirmations et coche le mensonge.'; return; }
+    btn.setAttribute('disabled', ''); if (await save(key(n, i, me), { a: { s, lie: +lie.value } }, err)) { delete editState[`${n}_${i}`]; renderDay(); } else btn.removeAttribute('disabled'); return;
+  }
+  const prev = get(key(n, i, me))?.a || [];
+  const a = blk.items.map((it, j) => {
+    if (isPic(it.kind)) return photos[`${n}_${i}_${j}`] || prev[j] || '';
+    const el = form.querySelector(`[data-j="${j}"]`); return el ? el.value.trim() : '';
+  });
+  const missing = blk.items.some((it, j) => !it.optional && !a[j]);
+  if (missing) { err.hidden = false; err.textContent = 'Il manque une réponse (ou une photo).'; return; }
+  btn.setAttribute('disabled', '');
+  if (await save(key(n, i, me), { a }, err)) { delete editState[`${n}_${i}`]; renderDay(); renderGrid(); } else btn.removeAttribute('disabled');
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,[role=button]'); if (!t) return;
+  if (t.id === 'back') { location.hash = ''; return; }
+  if (t.id === 'mclose') { $('#modal').classList.remove('on'); return; }
+  if (t.dataset.dcol) { dstate.color = t.dataset.dcol; dstate.erase = false; t.closest('.tools').querySelectorAll('.sw,[data-derase]').forEach(b => b.classList.toggle('sel', b === t)); return; }
+  if (t.dataset.dsize) { dstate.size = +t.dataset.dsize; dstate.erase = false; t.closest('.tools').querySelectorAll('[data-dsize],[data-derase]').forEach(b => b.classList.toggle('sel', b === t)); return; }
+  if (t.dataset.derase) { dstate.erase = true; t.closest('.tools').querySelectorAll('.sw,[data-derase]').forEach(b => b.classList.toggle('sel', b === t)); return; }
+  if (t.dataset.g && GAMEACT[t.dataset.g]) { GAMEACT[t.dataset.g](t); return; }
+  if (t.dataset.dclear) { const cv = document.getElementById('cv' + t.dataset.dclear); const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); delete photos[t.dataset.dclear]; return; }
+  if (t.dataset.surp) { openSurprise(); return; }
+  if (t.dataset.ssave) {
+    const err = $('#serr'); err.hidden = true; let base = pendingSurprise;
+    if (!base && get(t.dataset.ssave)) { try { base = await rpc('pc_surprise', { t: TOKEN }); } catch { } }
+    if (!base?.data) { err.hidden = false; err.textContent = 'Choisis d\'abord le fichier.'; return; }
+    t.setAttribute('disabled', '');
+    const ok = await save(t.dataset.ssave, { name: base.name, type: base.type, data: base.data, msg: $('#smsg').value.trim() }, err);
+    t.removeAttribute('disabled');
+    if (ok) { pendingSurprise = null; R[t.dataset.ssave] = { name: base.name, type: base.type, msg: $('#smsg').value.trim() }; renderDay(); $('#sok').textContent = 'Surprise enregistrée !'; }
+    return;
+  }
+  if (t.id === 'news' || t.classList.contains('cell')) { const n = t.dataset.n; if (n) location.hash = 'jour-' + n; return; }
+  if (t.dataset.edit) { editState[t.dataset.edit] = true; delete draft[t.dataset.edit]; renderDay(); return; }
+  if (t.dataset.pick) { const [n, i, k] = t.dataset.pick.split('_'); const d = draft[`${n}_${i}`] ||= []; const v = t.dataset.v; d[+k] = /^\d+$/.test(v) ? +v : v; renderDay(); return; }
+  if (t.dataset.sendc) { const [n, i] = t.dataset.sendc.split('_').map(Number); const err = t.nextElementSibling; t.setAttribute('disabled', ''); if (await save(key(n, i, me), { a: draft[`${n}_${i}`] }, err)) { delete editState[`${n}_${i}`]; delete draft[`${n}_${i}`]; renderDay(); renderGrid(); } else t.removeAttribute('disabled'); return; }
+  if (t.dataset.guess) { const [n, i, j] = t.dataset.guess.split('_').map(Number); if (await save(key(n, i, 'g' + me), { a: j }, null)) renderDay(); return; }
+  if (t.dataset.coupon) { const [n, i, j] = t.dataset.coupon.split('_').map(Number); const used = [...(get(key(n, i, 'awen'))?.used || [])]; if (!used.includes(j)) used.push(j); if (await save(key(n, i, 'awen'), { used }, null)) renderDay(); }
+});
+$('#news').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#news').click(); } });
+window.addEventListener('hashchange', route);
+
+tick(); setInterval(() => { tick(); }, 30000);
+renderGrid(); route();
+
+function paintHome() {
+  const a = img(get('asset1')?.img);
+  if (a) { $('#ph1').src = get('asset1').img; $('#pol1').hidden = false; } else $('#pol1').hidden = true;
+}
+let first = true, loading = false;
+async function load() {
+  if (loading || !TOKEN) return; loading = true;
+  try {
+    const res = await rpc('pc_load', { t: TOKEN });
+    const who = res.who;
+    if (first) {
+      first = false; me = who; other = who === 'kevin' ? 'awen' : 'kevin'; isOwner = who === 'kevin';
+      if (isOwner) { $('#hello').textContent = "Coucou Kevin, tu vois l'appli comme Awen, avec toutes les cases en aperçu"; $('#lMq').textContent = 'Chez Awen, en Martinique'; $('#lBx').textContent = 'Chez toi, à Bordeaux'; $('#kpanel').hidden = false; }
+    }
+    const fresh = res.r || {}; let changed = false;
+    for (const k of new Set([...Object.keys(R), ...Object.keys(fresh)])) if (JSON.stringify(R[k]) !== JSON.stringify(fresh[k])) { changed = true; if (fresh[k] === undefined) delete R[k]; else R[k] = fresh[k]; }
+    $('#banner').classList.remove('on');
+    if (!window.__loaded) { window.__loaded = true; markRead(); }
+    if (changed) { paintHome(); route(); renderGrid(); if (openDay && !busyGame && !document.activeElement?.matches('textarea,input')) renderDay(); }
+  } catch (e) {
+    const b = $('#banner'); b.classList.add('on');
+    b.textContent = e.status === 400 && /bad token/.test(e.message) ? "Ce lien n'est pas le bon : rouvre le lien que Kevin t'a envoyé." : "Pas de connexion pour l'instant… les réponses arriveront dès que ça revient.";
+  } finally { loading = false; }
+}
+if (!TOKEN) { const b = $('#banner'); b.classList.add('on'); b.textContent = "Ouvre l'appli avec le lien que Kevin t'a envoyé."; }
+load(); setInterval(load, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });}
+</script>
+</body>
+</html>
